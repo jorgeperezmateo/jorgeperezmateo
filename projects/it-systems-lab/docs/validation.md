@@ -6,7 +6,7 @@
 - [x] Revisado el código para evitar cambios de configuración, escritura de archivos y solicitud de credenciales.
 - [x] Corregido el formato de los saltos de línea de PowerShell.
 - [x] Primera ejecución real en Windows PowerShell 5.1 (21/12/2026); ver resumen anonimizado abajo.
-- [ ] Nueva ejecución de la versión mejorada del script en Windows 11.
+- [x] Nueva ejecución de la versión mejorada en Windows PowerShell 5.1 (21/12/2026, 20:01:17), verificada visualmente mediante captura del autor.
 - [x] Primera comprobación visual de DNS, ICMP y TCP en equipo propio, a partir de captura aportada por el autor.
 - [ ] Registro de versión de PowerShell y resultado anonimizado.
 
@@ -77,3 +77,18 @@ El autor compartió una captura de la ejecución de la primera versión del scri
 | Finalización | Mensaje de diagnóstico finalizado, sin error visible |
 
 **Limitaciones:** el formato de IPv4/gateway/DNS de la primera versión era poco legible y la consola mostró caracteres españoles mal codificados. Se ha preparado una corrección, todavía sin validar en Windows. No se publican IP locales, DNS del usuario, nombres de equipo ni la captura original. Una negociación de 1 Gbps no equivale a una medición de velocidad de Internet.
+
+## Segunda ejecución real anonimizada — 21/12/2026, 20:01:17
+
+El autor ejecutó la versión corregida del script en Windows PowerShell 5.1 y compartió una captura. Se comprobó visualmente:
+
+| Comprobación | Resultado observado |
+| --- | --- |
+| Ethernet | Activo, enlace negociado a 1 Gbps |
+| Configuración IPv4 y gateway | Mostrada como valores legibles, sin objetos PowerShell |
+| DNS | Se muestran servidores configurados y example.com devuelve registros A y AAAA |
+| ICMP a 1.1.1.1 | True |
+| TCP a example.com:443 | True |
+| Fin de ejecución | Mensaje de finalización, sin errores visibles |
+
+**Notas:** los encabezados de consola se muestran correctamente. La salida aún incluye DNS duplicados, que se podrán deduplicar en una iteración posterior. No se publica la captura ni las direcciones privadas, el nombre de usuario o los servidores DNS concretos. Los resultados son pruebas de conectividad, no una auditoría de seguridad ni una medición de ancho de banda.
