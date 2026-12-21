@@ -31,6 +31,9 @@ jobs:
         run: |
           set -euo pipefail
           trap 'docker compose down --volumes' EXIT
+          # Reproduce Windows line endings in the disposable CI checkout.
+          git check-attr eol -- scripts/init-keys.sh | grep -q 'eol: lf$'
+          python3 -c "from pathlib import Path; files = [Path('scripts/init-keys.sh'), Path('scripts/start-node.sh'), Path('scripts/sshd_config'), Path('tests/smoke.sh')]; [p.write_bytes(p.read_bytes().replace(bytes([13,10]), bytes([10])).replace(bytes([10]), bytes([13,10]))) for p in files]"
           docker compose config --quiet
           docker compose --profile tools build
           docker compose up -d web1 web2
