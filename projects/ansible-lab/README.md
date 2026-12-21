@@ -55,4 +55,25 @@ Detiene los nodos y conserva únicamente los volúmenes de identidades SSH del l
 
 ## Estado de validación
 
-El workflow automatiza las pruebas anteriores. No se declara una ejecución local en el equipo del autor hasta contar con evidencias. No se publican claves, inventarios reales, credenciales ni datos de empresas. La gestión de servidores reales exige controles adicionales y autorización independiente.
+Validado el 21/12/2026 en Docker Desktop sobre Windows y mediante GitHub Actions en Linux. Resultados de la prueba manual observada en los dos contenedores desechables:
+
+| Comprobación | Resultado |
+| --- | --- |
+| Construcción y arranque | Inicializador finalizó con código 0; ambos nodos quedaron saludables. |
+| Conectividad SSH | `ansible.builtin.ping` devolvió SUCCESS y pong en los dos nodos. |
+| Configuración convergente | Dos tareas correctas por nodo, `changed=0`, `unreachable=0`, `failed=0` al repetir el playbook. |
+| Contenido web | HTTP 200 y contenido esperado en ambos nodos. |
+| Desviación controlada | El test alteró el HTML de web1; web2 permaneció sin cambios. |
+| Modo de prueba | `--check --diff` detectó un cambio en web1 y cero en web2; la comprobación HTTP confirmó que no se escribió la corrección. |
+| Recuperación | La aplicación del playbook corrigió web1; ambos sitios respondieron con HTTP 200 y contenido correcto. |
+| Convergencia final | Ambos nodos terminaron con `ok=2 changed=0 unreachable=0 failed=0`. La prueba emitió `PASS: drift corrected; both nodes converge again`. |
+
+### Incidencia de compatibilidad Windows/Linux
+
+El primer arranque en Windows falló: el servicio inicializador terminó con código 2 e informó de una opción ilegal de shell. La inspección mediante `git ls-files --eol` confirmó archivos LF en el índice y CRLF en el árbol de trabajo. Se corrigió con reglas LF limitadas a este laboratorio (`.gitattributes`), normalización de los archivos de texto al construir las imágenes y una prueba de regresión en CI que reproduce CRLF deliberadamente antes de construir. Tras reconstruir, el inicializador terminó con código 0 y se validaron las conexiones y la prueba completa. No fue necesario borrar los volúmenes del laboratorio ni cambiar la configuración global de Git.
+
+### Limitaciones
+
+Se observó un aviso no bloqueante de deprecación de DSA emitido por la dependencia Cryptography; las identidades de este laboratorio usan Ed25519. No se ha eliminado el aviso ni se certifica producción, hardening integral, servidores físicos o VM completas. La deriva fue inducida por la prueba y su corrección se ejecutó bajo demanda, no mediante un agente residente.
+
+Los resultados se han anonimizado: no se incluyen capturas originales, rutas personales, claves, inventarios reales, credenciales ni datos de empresas. La gestión de servidores reales exige controles adicionales y autorización independiente.
