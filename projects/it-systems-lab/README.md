@@ -16,6 +16,7 @@ Documentar un flujo de diagnóstico reproducible para incidencias habituales: p�
 | --- | --- |
 | [Guía de diagnóstico de red](docs/network-troubleshooting.md) | Procedimiento paso a paso para Windows y Linux |
 | [Casos prácticos](docs/cases.md) | Escenarios simulados, hipótesis y criterios de resolución |
+| [Validación y evidencias](docs/validation.md) | Checklist de pruebas y salida sintética identificada como ejemplo |
 | [Script PowerShell](scripts/Test-NetworkHealth.ps1) | Diagnóstico de red no destructivo en Windows |
 
 ## Requisitos
