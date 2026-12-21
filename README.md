@@ -36,6 +36,7 @@ Estoy preparando documentación y repositorios públicos sobre:
 | Portfolio web | Mi experiencia, proyectos y evolución profesional |
 | [Laboratorio de monitorización HTTP y Windows](projects/monitoring-lab/) | Docker Compose, Prometheus, Grafana, alertas y recuperación de incidencias |
 | [Laboratorio Linux y Ansible](projects/ansible-lab/) | Gestión de configuración por SSH, roles, plantillas, idempotencia y corrección de desviaciones en dos nodos aislados |
+| [Laboratorio Terraform e IaC](projects/terraform-lab/) | Plan, estado, configuración declarativa de Docker Compose, escalado y recuperación de deriva |
 
 > Los repositorios se publicarán progresivamente. No incluyo información privada de empresas, usuarios ni servicios.
 
