@@ -37,6 +37,15 @@ Estoy preparando documentación y repositorios públicos sobre:
 
 > Los repositorios se publicarán progresivamente. No incluyo información privada de empresas, usuarios ni servicios.
 
+## 🔎 Calidad y seguridad del código
+
+- [PowerShell CI](https://github.com/jorgeperezmateo/jorgeperezmateo/actions/workflows/ci.yml): sintaxis, PSScriptAnalyzer y pruebas Pester en Windows.
+- [Calidad web](https://github.com/jorgeperezmateo/jorgeperezmateo/actions/workflows/web-quality.yml): comprobaciones automáticas del portfolio.
+- [Higiene de seguridad](https://github.com/jorgeperezmateo/jorgeperezmateo/actions/workflows/security-hygiene.yml): revisión básica de archivos versionados y posibles credenciales incrustadas.
+- Pester genera informes NUnit XML y JaCoCo XML en el runner y un resumen de pruebas y cobertura en GitHub Actions. Los XML no se publican como artefactos en esta fase.
+
+**Alcance:** la detección de secretos es heurística y no sustituye un escáner especializado ni una revisión de seguridad. Las pruebas del runner no certifican el funcionamiento en todos los equipos Windows.
+
 ## 🎯 Próximos objetivos
 
 Seguir desarrollándome en **administración de sistemas, infraestructura IT, redes, cloud y automatización**, combinando experiencia práctica con proyectos demostrables.
