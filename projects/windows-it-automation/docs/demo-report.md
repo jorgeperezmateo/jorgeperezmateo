@@ -26,10 +26,10 @@ Antivirus actualizado: 20/12/2026 08:00:00
 Motor: 1.1.25000.1
 
 === Eventos recientes del sistema (Warning / Error) ===
-19/12/2026 17:20 | ID 41 | Crítico | Microsoft-Windows-Kernel-Power
+19/12/2026 17:20 | ID 1001 | Error | Microsoft-Windows-WER-SystemErrorReporting
 ```
 
-Los valores son inventados para la demostración. La sección de eventos del script real consulta niveles **Error y Warning**; la línea de evento crítico anterior es ilustrativa del formato, pero no sería devuelta por ese filtro. Para un ejemplo fiel al filtro, se utilizaría un evento de nivel Error (2) o Warning (3).
+Los valores son inventados para la demostración. El evento mostrado tiene nivel **Error**, coherente con el filtro del script real, que consulta los niveles Error (2) y Warning (3). La presencia de un evento por sí sola no demuestra la causa de una incidencia.
 
 ## Cómo interpretar los datos
 
