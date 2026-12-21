@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-  Diagnóstico básico de conectividad Windows sin cambios de configuración.
+  Diagnostico básico de conectividad Windows sin cambios de configuración.
 .DESCRIPTION
   Muestra adaptadores activos, configuración IP, resolución DNS y pruebas ICMP/TCP.
   No solicita credenciales ni escribe archivos.
@@ -30,12 +30,22 @@ Invoke-Check 'Adaptadores activos' {
     Get-NetAdapter | Where-Object Status -eq 'Up' |
         Select-Object Name, InterfaceDescription, LinkSpeed, Status | Format-Table -AutoSize
 }
-Invoke-Check 'Configuración IP' {
-    Get-NetIPConfiguration |
-        Select-Object InterfaceAlias, IPv4Address, IPv4DefaultGateway, DNSServer |
-        Format-List
+Invoke-Check 'Configuracion IP (adaptadores activos)' {
+    $active = @(Get-NetAdapter | Where-Object Status -eq 'Up')
+    foreach ($adapter in $active) {
+        $config = Get-NetIPConfiguration -InterfaceIndex $adapter.ifIndex
+        $ipv4 = @($config.IPv4Address | ForEach-Object IPAddress) -join ', '
+        $gateway = @($config.IPv4DefaultGateway | ForEach-Object NextHop) -join ', '
+        $dns = @($config.DNSServer.ServerAddresses) -join ', '
+        [pscustomobject]@{
+            Adapter = $adapter.Name
+            IPv4 = $ipv4
+            Gateway = $gateway
+            DNS = $dns
+        } | Format-List
+    }
 }
-Invoke-Check 'Resolución DNS' {
+Invoke-Check 'Resolucion DNS' {
     Resolve-DnsName -Name $DnsName -ErrorAction Stop |
         Select-Object Name, Type, NameHost, IPAddress | Format-Table -AutoSize
 }
@@ -48,4 +58,4 @@ Invoke-Check 'Prueba TCP' {
     $result = Test-NetConnection -ComputerName $DnsName -Port $TcpPort -WarningAction SilentlyContinue
     Write-Host ("TCP {0}:{1} accesible: {2}" -f $DnsName, $TcpPort, $result.TcpTestSucceeded)
 }
-Write-Host "`nDiagnóstico finalizado. Revisa y anonimiza la salida antes de compartirla." -ForegroundColor Green
+Write-Host "`nDiagnostico finalizado. Revisa y anonimiza la salida antes de compartirla." -ForegroundColor Green
