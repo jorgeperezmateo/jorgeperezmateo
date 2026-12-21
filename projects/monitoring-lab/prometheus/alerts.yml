@@ -1,0 +1,17 @@
+groups:
+  - name: lab-availability
+    rules:
+      - alert: DemoServiceDown
+        expr: probe_success{job="demo-http"} == 0
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Demo HTTP service unavailable"
+      - alert: MonitoringProbeFailed
+        expr: up{job="demo-http"} == 0
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Prometheus cannot scrape the probe"
