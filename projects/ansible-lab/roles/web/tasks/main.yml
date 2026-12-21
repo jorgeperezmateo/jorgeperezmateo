@@ -1,0 +1,12 @@
+---
+- name: Ensure the application directory exists
+  ansible.builtin.file:
+    path: /home/lab/site
+    state: directory
+    mode: '0755'
+
+- name: Deploy deterministic HTML
+  ansible.builtin.template:
+    src: index.html.j2
+    dest: /home/lab/site/index.html
+    mode: '0644'

@@ -1,0 +1,40 @@
+name: Ansible lab integration
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'projects/ansible-lab/**'
+      - '.github/workflows/ansible-lab.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'projects/ansible-lab/**'
+      - '.github/workflows/ansible-lab.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ansible-lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: projects/ansible-lab
+    env:
+      COMPOSE_PROJECT_NAME: ansible-ci-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Validate, build and test isolated nodes
+        shell: bash
+        run: |
+          set -euo pipefail
+          trap 'docker compose down --volumes' EXIT
+          # Reproduce Windows line endings in the disposable CI checkout.
+          git check-attr eol -- scripts/init-keys.sh | grep -q 'eol: lf$'
+          python3 -c "from pathlib import Path; files = [Path('scripts/init-keys.sh'), Path('scripts/start-node.sh'), Path('scripts/sshd_config'), Path('tests/smoke.sh')]; [p.write_bytes(p.read_bytes().replace(bytes([13,10]), bytes([10])).replace(bytes([10]), bytes([13,10]))) for p in files]"
+          docker compose config --quiet
+          docker compose --profile tools build
+          docker compose up -d web1 web2
+          docker compose run --rm controller sh tests/smoke.sh

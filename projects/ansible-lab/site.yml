@@ -1,0 +1,7 @@
+---
+- name: Deploy the Linux lab site
+  hosts: web
+  gather_facts: false
+  become: false
+  roles:
+    - web
