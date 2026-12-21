@@ -34,7 +34,8 @@ Estoy preparando documentación y repositorios públicos sobre:
 | Laboratorio de sistemas y redes | Configuraciones y resolución de incidencias reproducibles |
 | Aplicaciones personales | Diseño, desarrollo y documentación de proyectos propios |
 | Portfolio web | Mi experiencia, proyectos y evolución profesional |
-| [Laboratorio de monitorización HTTP](projects/monitoring-lab/) | Docker Compose, Prometheus, Blackbox Exporter, Grafana y simulación de incidentes; consultar las pruebas CI |
+| [Laboratorio de monitorización HTTP y Windows](projects/monitoring-lab/) | Docker Compose, Prometheus, Grafana, alertas y recuperación de incidencias |
+| [Laboratorio Linux y Ansible](projects/ansible-lab/) | Gestión de configuración por SSH, roles, plantillas, idempotencia y corrección de desviaciones en dos nodos aislados |
 
 > Los repositorios se publicarán progresivamente. No incluyo información privada de empresas, usuarios ni servicios.
 

@@ -1,0 +1,64 @@
+name: ansible-lab
+services:
+  init:
+    build:
+      context: .
+      target: controller
+    network_mode: none
+    command: ["sh", "/usr/local/bin/init-keys"]
+    volumes:
+      - controller_keys:/keys/controller
+      - web1_keys:/keys/web1
+      - web2_keys:/keys/web2
+  web1:
+    build:
+      context: .
+      target: node
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    volumes:
+      - web1_keys:/run/lab-ssh:ro
+    networks: [lab]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import socket; socket.create_connection(('127.0.0.1', 22), 2).close(); socket.create_connection(('127.0.0.1', 8080), 2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  web2:
+    build:
+      context: .
+      target: node
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    volumes:
+      - web2_keys:/run/lab-ssh:ro
+    networks: [lab]
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import socket; socket.create_connection(('127.0.0.1', 22), 2).close(); socket.create_connection(('127.0.0.1', 8080), 2).close()"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+  controller:
+    build:
+      context: .
+      target: controller
+    profiles: [tools]
+    depends_on:
+      web1:
+        condition: service_healthy
+      web2:
+        condition: service_healthy
+    volumes:
+      - controller_keys:/keys/controller:ro
+    networks: [lab]
+    environment:
+      ANSIBLE_CONFIG: /lab/ansible.cfg
+networks:
+  lab:
+    internal: true
+volumes:
+  controller_keys:
+  web1_keys:
+  web2_keys:
