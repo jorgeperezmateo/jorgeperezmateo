@@ -21,7 +21,7 @@ Write-Host 'No se realizan cambios en el sistema.'
 
 function Invoke-Check {
     param([string]$Name, [scriptblock]$Action)
-    Write-Host ("\n--- {0} ---" -f $Name) -ForegroundColor Yellow
+    Write-Host ("`n--- {0} ---" -f $Name) -ForegroundColor Yellow
     try { & $Action }
     catch { Write-Warning ("{0}: {1}" -f $Name, $_.Exception.Message) }
 }
@@ -48,4 +48,4 @@ Invoke-Check 'Prueba TCP' {
     $result = Test-NetConnection -ComputerName $DnsName -Port $TcpPort -WarningAction SilentlyContinue
     Write-Host ("TCP {0}:{1} accesible: {2}" -f $DnsName, $TcpPort, $result.TcpTestSucceeded)
 }
-Write-Host '\nDiagnóstico finalizado. Revisa y anonimiza la salida antes de compartirla.' -ForegroundColor Green
+Write-Host "`nDiagnóstico finalizado. Revisa y anonimiza la salida antes de compartirla." -ForegroundColor Green
