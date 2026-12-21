@@ -1,0 +1,30 @@
+name: Terraform lab integration
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'projects/terraform-lab/**'
+      - '.github/workflows/terraform-lab.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'projects/terraform-lab/**'
+      - '.github/workflows/terraform-lab.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  terraform-lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: projects/terraform-lab
+    env:
+      LAB_PROJECT: terraform-ci-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Verify plan, apply, drift, scaling and destroy
+        run: bash tests/smoke.sh
