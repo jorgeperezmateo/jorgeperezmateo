@@ -2,7 +2,7 @@
 
 **Objetivo:** desplegar observabilidad de un servicio web, detectar una caída de forma automática y verificar su recuperación. Proyecto reproducible de sistemas/DevOps; no requiere servicios cloud de pago.
 
-**Validación:** configuración y prueba de integración propuestas. Consultar el resultado real del workflow [Monitoring lab integration](https://github.com/jorgeperezmateo/jorgeperezmateo/actions/workflows/monitoring-lab.yml). La ejecución en un equipo personal se documentará por separado; no se atribuyen resultados que aún no se hayan medido.
+**Validación:** prueba de integración en GitHub Actions superada (10 comprobaciones registradas) y despliegue local en Windows 11 con Docker Desktop/WSL2 el 21 de diciembre de 2026. Consultar [evidencias de ejecución e incidente](evidence/README.md) y el [workflow Monitoring lab integration](https://github.com/jorgeperezmateo/jorgeperezmateo/actions/workflows/monitoring-lab.yml).
 
 ## Arquitectura
 
@@ -93,9 +93,9 @@ En Windows se puede usar `py -3 tests/smoke.py`. La prueba verifica aprovisionam
 
 Para parar conservando datos: `docker compose down`. No usar `--volumes` salvo que se quiera borrar explícitamente los datos del laboratorio. El workflow solo borra sus propios volúmenes efímeros.
 
-## Evidencias pendientes del equipo personal
+## Evidencias del equipo personal
 
-Registrar fecha, versiones realmente ejecutadas (`docker compose images`), captura del dashboard sano, captura de la alerta activa, captura de recuperación y tiempo observado. No incluir datos personales ni secretos.
+[Informe de validación local y seis capturas](evidence/README.md). Se observó el estado PENDING y la recuperación a INACTIVE en el equipo personal; el estado FIRING se comprobó en CI, sin captura local. No se midió un tiempo exacto de recuperación.
 
 ## Evolución
 
