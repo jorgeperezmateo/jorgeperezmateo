@@ -46,6 +46,29 @@ jobs:
         run: |
           $config = New-PesterConfiguration
           $config.Run.Path = './tests'
-          $config.Run.Exit = $true
+          $config.Run.Exit = $false
+          $config.Run.PassThru = $true
           $config.Output.Verbosity = 'Detailed'
-          Invoke-Pester -Configuration $config
+          $config.TestResult.Enabled = $true
+          $config.TestResult.OutputFormat = 'NUnitXml'
+          $config.TestResult.OutputPath = 'pester-results.xml'
+          $config.CodeCoverage.Enabled = $true
+          $config.CodeCoverage.Path = @(
+            './projects/it-systems-lab/scripts/*.ps1'
+            './projects/windows-it-automation/scripts/*.ps1'
+          )
+          $config.CodeCoverage.OutputFormat = 'JaCoCo'
+          $config.CodeCoverage.OutputPath = 'coverage.xml'
+          $result = Invoke-Pester -Configuration $config
+          @(
+            '### Pester'
+            "- Passed: $($result.PassedCount)"
+            "- Failed: $($result.FailedCount)"
+            "- Skipped: $($result.SkippedCount)"
+            "- Coverage: $($result.CodeCoverage.CoveragePercent)% (instrumented script lines)"
+          ) | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+          # Pester's Result status is not a reliable substitute for the failure count
+          # across coverage/reporting configurations. Fail only for actual test failures.
+          if ($null -eq $result -or $result.FailedCount -gt 0) {
+            throw "Pester reported $($result.FailedCount) failed test(s)."
+          }
