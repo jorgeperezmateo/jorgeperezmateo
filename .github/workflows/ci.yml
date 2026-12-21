@@ -46,6 +46,24 @@ jobs:
         run: |
           $config = New-PesterConfiguration
           $config.Run.Path = './tests'
-          $config.Run.Exit = $true
+          $config.Run.Exit = $false
           $config.Output.Verbosity = 'Detailed'
-          Invoke-Pester -Configuration $config
+          $config.TestResult.Enabled = $true
+          $config.TestResult.OutputFormat = 'NUnitXml'
+          $config.TestResult.OutputPath = 'pester-results.xml'
+          $config.CodeCoverage.Enabled = $true
+          $config.CodeCoverage.Path = @(
+            './projects/it-systems-lab/scripts/*.ps1'
+            './projects/windows-it-automation/scripts/*.ps1'
+          )
+          $config.CodeCoverage.OutputFormat = 'JaCoCo'
+          $config.CodeCoverage.OutputPath = 'coverage.xml'
+          $result = Invoke-Pester -Configuration $config
+          @(
+            '### Pester'
+            "- Passed: $($result.PassedCount)"
+            "- Failed: $($result.FailedCount)"
+            "- Skipped: $($result.SkippedCount)"
+            "- Coverage: $($result.CodeCoverage.CoveragePercent)% (instrumented script lines)"
+          ) | Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append -Encoding utf8
+          if ($result.FailedCount -gt 0 -or $result.Result -ne 'Passed') { exit 1 }
