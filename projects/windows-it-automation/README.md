@@ -39,6 +39,10 @@ El informe puede contener información sensible del equipo. No lo publiques sin 
 - Ejecutar solo en equipos propios o autorizados.
 - Los resultados requieren interpretación humana; no sustituyen un diagnóstico completo.
 
+## Demostración guiada
+
+- [Informe sintético comentado](docs/demo-report.md): ejemplo de salida y criterios de interpretación. **No es una ejecución real.**
+
 ## Estado
 
 **v0.1 — Publicado, pendiente de validación funcional en Windows.** No se presentan resultados ficticios como pruebas reales.
