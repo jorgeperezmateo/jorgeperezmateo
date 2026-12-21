@@ -49,6 +49,10 @@ Opcionalmente, cambia los destinos:
 - Las direcciones IP y resultados de diagnóstico pueden ser sensibles: revisa y anonimiza cualquier salida antes de compartirla.
 - Ejecuta pruebas únicamente en equipos y redes donde tengas autorización.
 
+## Demostración guiada
+
+- [Escenario hipotético de fallo DNS](docs/demo-scenario.md): topología, comandos, hipótesis y evidencias previstas. **No es una incidencia real.**
+
 ## Próximas mejoras
 
 - Añadir pruebas automatizadas y una muestra de resultados sintéticos.
