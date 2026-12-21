@@ -44,6 +44,7 @@ def main():
     headers = {"Authorization": "Basic " + auth}
     wait_for("Grafana healthy", lambda: request_json(GRAFANA + "/api/health")["database"] == "ok")
     wait_for("dashboard provisioned", lambda: request_json(GRAFANA + "/api/dashboards/uid/monitoring-lab", headers)["dashboard"]["uid"] == "monitoring-lab")
+    wait_for("Windows dashboard provisioned", lambda: request_json(GRAFANA + "/api/dashboards/uid/windows-monitoring", headers)["dashboard"]["uid"] == "windows-monitoring")
     wait_for("Prometheus datasource healthy", lambda: request_json(GRAFANA + "/api/datasources/uid/lab-prometheus/health", headers).get("status") == "OK")
     wait_for("HTTP service up", lambda: query('probe_success{job="demo-http"}') == [1])
     wait_for("HTTP 200", lambda: query('probe_http_status_code{job="demo-http"}') == [200])

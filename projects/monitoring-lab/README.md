@@ -97,6 +97,10 @@ Para parar conservando datos: `docker compose down`. No usar `--volumes` salvo q
 
 [Informe de validación local y seis capturas](evidence/README.md). Se observó el estado PENDING y la recuperación a INACTIVE en el equipo personal; el estado FIRING se comprobó en CI, sin captura local. No se midió un tiempo exacto de recuperación.
 
+## Ampliación opcional: Windows
+
+[Windows Monitoring](WINDOWS.md) permite activar métricas del host mediante Windows Exporter portátil y un dashboard adicional. Está desactivado por defecto; no requiere publicar puertos en la red local.
+
 ## Evolución
 
 Añadir Node Exporter en una VM Linux para CPU/RAM/disco (las métricas Linux de Docker Desktop no corresponden necesariamente al host Windows), Alertmanager y reglas de supervisión de recursos. Este laboratorio mide servicios, no acredita monitorización de un entorno productivo.

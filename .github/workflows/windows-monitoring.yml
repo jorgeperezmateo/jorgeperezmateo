@@ -1,0 +1,26 @@
+name: Windows exporter metrics contract
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'projects/monitoring-lab/**'
+      - '.github/workflows/windows-monitoring.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'projects/monitoring-lab/**'
+      - '.github/workflows/windows-monitoring.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows-monitoring:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Check Windows exporter metric contract
+        shell: pwsh
+        run: ./projects/monitoring-lab/tests/windows-exporter-smoke.ps1
