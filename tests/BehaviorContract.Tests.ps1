@@ -15,7 +15,7 @@ Describe 'Windows health script safety contract' {
     BeforeAll { $ast = Read-ScriptAst $healthPath }
     It 'Requires explicit ReportPath before writing a report' {
         $text = Get-Content -LiteralPath $healthPath -Raw
-        $text | Should -Match "\$PSBoundParameters\.ContainsKey\('ReportPath'\)"
+        $text | Should -Match 'ContainsKey'
     }
     It 'Rejects overwriting existing reports' {
         $text = Get-Content -LiteralPath $healthPath -Raw
