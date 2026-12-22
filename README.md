@@ -24,6 +24,12 @@ Actualmente trabajo como **Técnico informático en INELCOM**, en entornos educa
 - **NDG Linux Essentials**.
 - **Claude Academy: Claude Code in Action**.
 
+## Resultados destacados
+
+- **Incidencia de almacenamiento en Windows (equipo propio):** alerta al superar el 90 %, diagnóstico y recuperación manual de 155,17 GiB. [Caso y capturas](projects/monitoring-lab/WINDOWS.md#caso-real-incidencia-de-almacenamiento-21122026).
+- **Configuración Linux (laboratorio local):** dos nodos con HTTP 200, detección de deriva sin escritura y convergencia final `changed=0`. [Resultados](projects/ansible-lab/README.md#estado-de-validación).
+- **Kubernetes (laboratorio automatizado):** escalado 2→3 pods, reposición, rollout y rollback verificados en kind mediante [ejecución CI del 22/12/2026](https://github.com/jorgeperezmateo/jorgeperezmateo/actions/runs/50999876867); prueba en el equipo personal pendiente.
+
 ## 🚀 Proyectos técnicos publicados
 
 [Ver portfolio web](https://jorgeperezmateo.github.io/jorgeperezmateo/) · Nueve proyectos con código, documentación y verificación reproducible.
@@ -36,7 +42,7 @@ Actualmente trabajo como **Técnico informático en INELCOM**, en entornos educa
 | [Windows IT Automation Toolkit](projects/windows-it-automation/) | Diagnóstico de solo lectura; cuatro secciones observadas en Windows 11 Pro. Exportación y sobrescritura pendientes de pruebas funcionales | [Validación](projects/windows-it-automation/docs/validation.md) |
 | [Sistemas y redes](projects/it-systems-lab/) | Cuatro escenarios simulados; DNS, ICMP y TCP observados en un equipo propio | [Validación](projects/it-systems-lab/docs/validation.md) |
 | [Identidades: Active Directory y Azure RBAC](projects/identity-access-lab/) | Modelo offline de OUs, grupos, usuarios deshabilitados y permisos Reader; script de laboratorio y plantilla Bicep sin despliegue | [Validación y fases pendientes](projects/identity-access-lab/validation.md) |
-| [Kubernetes: despliegue y recuperación](projects/kubernetes-lab/) | Manifiestos restringidos, escalado y recuperación en kind. Pruebas estáticas · integración CI. | [CI](https://github.com/jorgeperezmateo/jorgeperezmateo/actions/workflows/web-quality.yml) |
+| [Kubernetes: despliegue y recuperación](projects/kubernetes-lab/) | Manifiestos restringidos, escalado 2→3, reposición, rollout y rollback verificados en un clúster kind temporal en CI; prueba personal pendiente. | [CI](https://github.com/jorgeperezmateo/jorgeperezmateo/actions/workflows/web-quality.yml) |
 | [Auditoría de seguridad Linux](projects/linux-security-lab/) | Auditoría de solo lectura de permisos y configuración SSH; informa límites y ambigüedades. Pruebas con fixtures sintéticos. | [CI](https://github.com/jorgeperezmateo/jorgeperezmateo/actions/workflows/web-quality.yml) |
 | [Copias y recuperación verificada](projects/backup-recovery-lab/) | Backup local con manifiesto SHA-256, verificación y restauración en destino nuevo. Pruebas funcionales con datos ficticios. | [CI](https://github.com/jorgeperezmateo/jorgeperezmateo/actions/workflows/web-quality.yml) |
 

@@ -34,6 +34,13 @@ assert.match(js, /textContent\s*=\s*value/, 'Terminal output must use textConten
 assert.doesNotMatch(js, /\b(?:eval|Function)\s*\(/, 'Dynamic code execution is not allowed');
 
 
+assert.match(html, /id="casos"/, 'Recruiter case overview missing');
+assert.match(html, /Experiencia profesional<\/h3>/, 'Professional experience distinction missing');
+assert.match(html, /Práctica en laboratorios<\/h3>/, 'Lab distinction missing');
+assert.equal((html.match(/class="panel case"/g) || []).length, 3, 'Expected exactly three featured cases');
+assert.match(html, /155,17 GiB/, 'Missing verified incident metric');
+assert.match(html, /actions\/runs\/50999876867/, 'Missing historical Kubernetes integration run');
+assert.match(html, /Pendiente de reproducir en el equipo personal/, 'Missing Kubernetes validation scope');
 const slugs = ['monitoring-lab', 'ansible-lab', 'terraform-lab', 'windows-it-automation', 'it-systems-lab', 'identity-access-lab', 'kubernetes-lab', 'linux-security-lab', 'backup-recovery-lab'];
 const displayed = [...html.matchAll(/data-project="([^"]+)"/g)].map(match => match[1]);
 assert.deepEqual([...displayed].sort(), [...slugs].sort(), 'Each published project must appear exactly once');
