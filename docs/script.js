@@ -8,7 +8,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     help:['Comandos disponibles:','whoami · skills · projects · contact · clear · help'],
     whoami:['Jorge Pérez Mateo','Técnico informático · Soporte IT · Sistemas y redes','Valencia, España'],
     skills:['Windows · Linux · PowerShell · Docker','Networking · Soporte L1/L2 · Microsoft 365','Ansible · Terraform · Prometheus · Grafana'],
-    projects:["Observabilidad HTTP y Windows — 94,18 % → 77,42 % de ocupación · 155,17 GiB recuperados","Gestión de configuración Linux — 2 nodos · HTTP 200 · segunda ejecución changed=0","Infraestructura como código local — 2 → 3 nodos · plan final sin cambios","Windows IT Automation Toolkit — 4 secciones observadas en Windows 11 Pro","Sistemas y diagnóstico de redes — DNS, ICMP y TCP verificados en equipo propio","Consulta la sección Proyectos para ver código y evidencias."],
+    projects:["Observabilidad HTTP y Windows — 94,18 % → 77,42 % de ocupación · 155,17 GiB recuperados","Gestión de configuración Linux — 2 nodos · HTTP 200 · segunda ejecución changed=0","Infraestructura como código local — 2 → 3 nodos · plan final sin cambios","Windows IT Automation Toolkit — 4 secciones observadas en Windows 11 Pro","Sistemas y diagnóstico de redes — DNS, ICMP y TCP verificados en equipo propio","Identidades: Active Directory y Azure RBAC — modelo offline; despliegue pendiente","Consulta la sección Proyectos para ver código y evidencias."],
     contact:['LinkedIn: linkedin.com/in/jorge-perez-mateo-90a333305/','Correo: jorgeperezmateo1@gmail.com']
   };
   function line(value,cls){
