@@ -26,7 +26,7 @@ Actualmente trabajo como **Técnico informático en INELCOM**, en entornos educa
 
 ## 🚀 Proyectos técnicos publicados
 
-[Ver portfolio web](https://jorgeperezmateo.github.io/jorgeperezmateo/) · Cinco proyectos con código, documentación y verificación reproducible.
+[Ver portfolio web](https://jorgeperezmateo.github.io/jorgeperezmateo/) · Seis proyectos con código, documentación y verificación reproducible.
 
 | Proyecto | Resultado observado / alcance | Evidencias y validación |
 | --- | --- | --- |
@@ -35,8 +35,9 @@ Actualmente trabajo como **Técnico informático en INELCOM**, en entornos educa
 | [Terraform e IaC local](projects/terraform-lab/) | Plan, reparación y escalado de dos a tres nodos; Terraform gestiona archivos, Docker Compose los contenedores | [Resultados](projects/terraform-lab/README.md#resultados-de-validación-21122026) · [CI](https://github.com/jorgeperezmateo/jorgeperezmateo/actions/workflows/terraform-lab.yml) |
 | [Windows IT Automation Toolkit](projects/windows-it-automation/) | Diagnóstico de solo lectura; cuatro secciones observadas en Windows 11 Pro. Exportación y sobrescritura pendientes de pruebas funcionales | [Validación](projects/windows-it-automation/docs/validation.md) |
 | [Sistemas y redes](projects/it-systems-lab/) | Cuatro escenarios simulados; DNS, ICMP y TCP observados en un equipo propio | [Validación](projects/it-systems-lab/docs/validation.md) |
+| [Identidades: Active Directory y Azure RBAC](projects/identity-access-lab/) | Modelo offline de OUs, grupos, usuarios deshabilitados y permisos Reader; script de laboratorio y plantilla Bicep sin despliegue | [Validación y fases pendientes](projects/identity-access-lab/validation.md) |
 
-Las evidencias locales están fechadas el 21/12/2026. Estos proyectos son laboratorios personales, no infraestructura de producción; no incluyo información privada de empresas, usuarios ni servicios. Las pruebas de CI se consultan en sus respectivos workflows y no sustituyen una validación funcional completa.
+Las evidencias locales de los cinco primeros proyectos están fechadas el 21/12/2026; el laboratorio de identidades incorpora pruebas offline del 22/12/2026. Estos proyectos son laboratorios personales, no infraestructura de producción; no incluyo información privada de empresas, usuarios ni servicios. Las pruebas de CI se consultan en sus respectivos workflows y no sustituyen una validación funcional completa.
 
 ## 🔎 Calidad y seguridad del código
 
