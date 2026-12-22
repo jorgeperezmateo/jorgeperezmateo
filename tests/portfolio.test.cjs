@@ -103,3 +103,19 @@ assert.equal(output.scrollTop, output.scrollHeight);
 assert.deepEqual(submit('clear'), []);
 assert.deepEqual(submit('   '), []);
 console.log('Portfolio checks passed: structure, anchors, assets, nine project links, workflow links, safe terminal behavior and unknown commands.');
+
+// English entry point: language switch, nine projects, links and scope.
+const english = fs.readFileSync(path.join(root, 'en.html'), 'utf8');
+assert.match(english, /<html[^>]+lang="en"/);
+assert.match(html, /href="en.html" lang="en" hreflang="en"/);
+assert.match(english, /href="index.html" lang="es" hreflang="es"/);
+assert.deepEqual([...english.matchAll(/data-project="([^"]+)"/g)].map(m=>m[1]).sort(), [...slugs].sort());
+const enIds=[...english.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+assert.equal(new Set(enIds).size,enIds.length);
+for(const [,target] of english.matchAll(/\bhref="#([^"]+)"/g)) assert.ok(enIds.includes(target),'Broken English anchor: '+target);
+for(const slug of slugs) assert.ok(english.includes(base+'tree/main/projects/'+slug));
+assert.match(english,/AD DS and Azure deployment pending/);
+assert.match(english,/personal test pending/);
+assert.match(english,/Synthetic fixture tests/);
+assert.match(english,/Functional tests with fictitious data/);
+console.log('English portfolio checks passed.');
