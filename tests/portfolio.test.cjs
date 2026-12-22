@@ -40,7 +40,7 @@ assert.match(html, /Práctica en laboratorios<\/h3>/, 'Lab distinction missing')
 assert.equal((html.match(/class="panel case"/g) || []).length, 3, 'Expected exactly three featured cases');
 assert.match(html, /155,17 GiB/, 'Missing verified incident metric');
 assert.match(html, /actions\/runs\/50999876867/, 'Missing historical Kubernetes integration run');
-assert.match(html, /Pendiente de reproducir en el equipo personal/, 'Missing Kubernetes validation scope');
+assert.match(html, /Estado final 3\/3 réplicas disponibles/, 'Missing Kubernetes validation scope');
 const slugs = ['monitoring-lab', 'ansible-lab', 'terraform-lab', 'windows-it-automation', 'it-systems-lab', 'identity-access-lab', 'kubernetes-lab', 'linux-security-lab', 'backup-recovery-lab'];
 const displayed = [...html.matchAll(/data-project="([^"]+)"/g)].map(match => match[1]);
 assert.deepEqual([...displayed].sort(), [...slugs].sort(), 'Each published project must appear exactly once');
@@ -115,7 +115,7 @@ assert.equal(new Set(enIds).size,enIds.length);
 for(const [,target] of english.matchAll(/\bhref="#([^"]+)"/g)) assert.ok(enIds.includes(target),'Broken English anchor: '+target);
 for(const slug of slugs) assert.ok(english.includes(base+'tree/main/projects/'+slug));
 assert.match(english,/AD DS and Azure deployment pending/);
-assert.match(english,/personal test pending/);
+assert.match(english,/final 3\/3 available/);
 assert.match(english,/Synthetic fixture tests/);
 assert.match(english,/Functional tests with fictitious data/);
 console.log('English portfolio checks passed.');
