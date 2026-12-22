@@ -22,3 +22,19 @@ jobs:
 
       - name: Verify offline identity lab model
         run: node --test projects/identity-access-lab/model.test.cjs
+
+      - name: Test infrastructure lab fixtures and backup recovery
+        run: python3 tests/platform_labs_test.py
+  kubernetes-integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          persist-credentials: false
+      - name: Check preinstalled tooling
+        run: |
+          kind version
+          kubectl version --client
+      - name: Exercise disposable cluster
+        run: bash projects/kubernetes-lab/smoke.sh
