@@ -11,3 +11,11 @@
 @media(max-width:950px){.hero-grid{grid-template-columns:1fr}.terminal{max-width:640px}.hero{padding-top:70px;padding-bottom:85px}}
 @media(max-width:750px){.quality-grid{grid-template-columns:1fr}.hero h1{font-size:clamp(42px,10vw,62px)}.terminal-output{height:200px}}
 @media(prefers-reduced-motion:reduce){.project{transition:none}.project:hover{transform:none}}
+
+/* Evidence-led portfolio cards */
+.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.project-proof{border-left:3px solid var(--accent);padding:10px 12px;margin:0 0 18px;background:#0b1423;color:var(--text);font-size:14px;font-weight:650;align-self:stretch}
+.project-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:22px;align-items:baseline}
+.project-links .text-link{margin-top:0;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.project .status{font-size:12px;line-height:1.5;letter-spacing:0}
+@media(max-width:750px){.cards{grid-template-columns:1fr}.project{padding:22px}.project-links{flex-direction:column;align-items:flex-start}}
