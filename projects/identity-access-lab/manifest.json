@@ -1,0 +1,44 @@
+{
+  "domain": "jpm-lab.test",
+  "rootOu": "JPM-Lab",
+  "organizationalUnits": [
+    "Users",
+    "Groups",
+    "Workstations"
+  ],
+  "groups": [
+    "LAB-Helpdesk",
+    "LAB-Observability"
+  ],
+  "users": [
+    {
+      "name": "lab-ana",
+      "group": "LAB-Helpdesk",
+      "enabled": false
+    },
+    {
+      "name": "lab-luis",
+      "group": "LAB-Observability",
+      "enabled": false
+    },
+    {
+      "name": "lab-guest",
+      "group": null,
+      "enabled": false
+    }
+  ],
+  "azure": {
+    "assignments": [
+      {
+        "group": "LAB-Helpdesk",
+        "role": "Reader",
+        "scope": "rg-lab-support"
+      },
+      {
+        "group": "LAB-Observability",
+        "role": "Reader",
+        "scope": "rg-lab-monitoring"
+      }
+    ]
+  }
+}
