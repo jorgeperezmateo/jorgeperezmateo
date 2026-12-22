@@ -19,3 +19,6 @@ jobs:
           node-version: '22'
       - name: Check portfolio
         run: node tests/portfolio.test.cjs
+
+      - name: Verify offline identity lab model
+        run: node --test projects/identity-access-lab/model.test.cjs
