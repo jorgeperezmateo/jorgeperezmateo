@@ -32,7 +32,7 @@ Actualmente trabajo como **Técnico informático en INELCOM**, en entornos educa
 
 ## 🚀 Proyectos técnicos publicados
 
-[Ver portfolio web](https://jorgeperezmateo.github.io/jorgeperezmateo/) · Nueve proyectos con código, documentación y verificación reproducible.
+[Ver portfolio web](https://jorgeperezmateo.github.io/jorgeperezmateo/) · [English version](https://jorgeperezmateo.github.io/jorgeperezmateo/en.html) · Nueve proyectos con código, documentación y verificación reproducible.
 
 | Proyecto | Resultado observado / alcance | Evidencias y validación |
 | --- | --- | --- |
