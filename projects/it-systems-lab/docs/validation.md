@@ -10,7 +10,7 @@
 - [x] Primera comprobación visual de DNS, ICMP y TCP en equipo propio, a partir de captura aportada por el autor.
 - [ ] Registro de versión de PowerShell y resultado anonimizado.
 
-**La primera versión se ejecutó en Windows PowerShell 5.1 el 21/12/2026.** La versión corregida posteriormente aún necesita una nueva ejecución. El ejemplo de más abajo sigue siendo sintético, no una captura real.
+**Ambas versiones se ejecutaron en Windows PowerShell 5.1 el 21/12/2026.** La segunda ejecución validó visualmente la corrección de formato. Queda registrar la versión exacta mediante `$PSVersionTable.PSVersion`. El ejemplo de más abajo sigue siendo sintético, no una captura real.
 
 ## Cómo validar en Windows
 
@@ -62,7 +62,7 @@ Las direcciones `192.0.2.0/24` se usan como valores reservados para documentaci�
 
 ## Próximo paso
 
-Ejecutar el script en un equipo propio o autorizado y documentar el resultado real, sin publicar identificadores ni información de redes de terceros.
+Registrar la versión exacta de PowerShell y ampliar las pruebas de regresión en un equipo propio o autorizado, sin publicar identificadores ni información de redes de terceros.
 
 ## Evidencia real anonimizada — 21/12/2026
 
@@ -76,7 +76,7 @@ El autor compartió una captura de la ejecución de la primera versión del scri
 | TCP a example.com:443 | True |
 | Finalización | Mensaje de diagnóstico finalizado, sin error visible |
 
-**Limitaciones:** el formato de IPv4/gateway/DNS de la primera versión era poco legible y la consola mostró caracteres españoles mal codificados. Se ha preparado una corrección, todavía sin validar en Windows. No se publican IP locales, DNS del usuario, nombres de equipo ni la captura original. Una negociación de 1 Gbps no equivale a una medición de velocidad de Internet.
+**Limitaciones:** el formato de IPv4/gateway/DNS de la primera versión era poco legible y la consola mostró caracteres españoles mal codificados. La corrección se validó visualmente en la segunda ejecución descrita más abajo. No se publican IP locales, DNS del usuario, nombres de equipo ni la captura original. Una negociación de 1 Gbps no equivale a una medición de velocidad de Internet.
 
 ## Segunda ejecución real anonimizada — 21/12/2026, 20:01:17
 

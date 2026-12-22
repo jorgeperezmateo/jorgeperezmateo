@@ -4,9 +4,9 @@
 
 📍 Valencia, España · [LinkedIn](https://www.linkedin.com/in/jorge-perez-mateo-90a333305/) · [Contacto](mailto:jorgeperezmateo1@gmail.com)
 
-Soy técnico informático con experiencia en **soporte técnico, mantenimiento de sistemas, redes e infraestructura IT**. Me interesa resolver problemas reales, documentar soluciones y desarrollar herramientas que faciliten el trabajo diario.
+Soy técnico informático con experiencia en **soporte L1/L2, mantenimiento de sistemas Windows y Linux, redes e infraestructura IT**. Me interesa resolver problemas reales, documentar soluciones y desarrollar herramientas que faciliten el trabajo diario.
 
-Actualmente trabajo como **Técnico informático en INELCOM**. Anteriormente he trabajado en **Sercopi Levante**, realizando mantenimiento de equipos, redes, impresoras y soporte remoto y presencial, y en **Versión Digital**, con desarrollo y mantenimiento web, WordPress y Microsoft 365.
+Actualmente trabajo como **Técnico informático en INELCOM**, en entornos educativos, con diagnóstico de incidencias, despliegue y aprovisionamiento de equipos, Microsoft Intune, redes y documentación técnica. Anteriormente he trabajado en **Sercopi Levante**, realizando mantenimiento de equipos, redes, impresoras y soporte remoto y presencial, y en **Versión Digital**, con desarrollo y mantenimiento web, WordPress y Microsoft 365.
 
 ## 🛠️ Áreas técnicas
 
@@ -24,21 +24,19 @@ Actualmente trabajo como **Técnico informático en INELCOM**. Anteriormente he 
 - **NDG Linux Essentials**.
 - **Claude Academy: Claude Code in Action**.
 
-## 🚀 Proyectos
+## 🚀 Proyectos técnicos publicados
 
-Estoy preparando documentación y repositorios públicos sobre:
+[Ver portfolio web](https://jorgeperezmateo.github.io/jorgeperezmateo/) · Cinco proyectos con código, documentación y verificación reproducible.
 
-| Área | Qué quiero mostrar |
-| --- | --- |
-| Automatización de Windows | Scripts de mantenimiento, diagnósticos y registros |
-| Laboratorio de sistemas y redes | Configuraciones y resolución de incidencias reproducibles |
-| Aplicaciones personales | Diseño, desarrollo y documentación de proyectos propios |
-| Portfolio web | Mi experiencia, proyectos y evolución profesional |
-| [Laboratorio de monitorización HTTP y Windows](projects/monitoring-lab/) | Docker Compose, Prometheus, Grafana, alertas y recuperación de incidencias |
-| [Laboratorio Linux y Ansible](projects/ansible-lab/) | Gestión de configuración por SSH, roles, plantillas, idempotencia y corrección de desviaciones en dos nodos aislados |
-| [Laboratorio Terraform e IaC](projects/terraform-lab/) | Plan, estado, configuración declarativa de Docker Compose, escalado y recuperación de deriva |
+| Proyecto | Resultado observado / alcance | Evidencias y validación |
+| --- | --- | --- |
+| [Observabilidad HTTP y Windows](projects/monitoring-lab/) | Detección y recuperación de caída HTTP; alerta de almacenamiento real de 94,18 % a 77,42 % de ocupación tras intervención manual | [HTTP](projects/monitoring-lab/evidence/README.md) · [Windows](projects/monitoring-lab/WINDOWS.md) · [CI](https://github.com/jorgeperezmateo/jorgeperezmateo/actions/workflows/monitoring-lab.yml) |
+| [Linux y Ansible](projects/ansible-lab/) | Dos nodos Linux, HTTP 200, segunda ejecución sin cambios, detección de deriva sin escritura y restauración bajo demanda | [Resultados](projects/ansible-lab/README.md#estado-de-validación) · [CI](https://github.com/jorgeperezmateo/jorgeperezmateo/actions/workflows/ansible-lab.yml) |
+| [Terraform e IaC local](projects/terraform-lab/) | Plan, reparación y escalado de dos a tres nodos; Terraform gestiona archivos, Docker Compose los contenedores | [Resultados](projects/terraform-lab/README.md#resultados-de-validación-21122026) · [CI](https://github.com/jorgeperezmateo/jorgeperezmateo/actions/workflows/terraform-lab.yml) |
+| [Windows IT Automation Toolkit](projects/windows-it-automation/) | Diagnóstico de solo lectura; cuatro secciones observadas en Windows 11 Pro. Exportación y sobrescritura pendientes de pruebas funcionales | [Validación](projects/windows-it-automation/docs/validation.md) |
+| [Sistemas y redes](projects/it-systems-lab/) | Cuatro escenarios simulados; DNS, ICMP y TCP observados en un equipo propio | [Validación](projects/it-systems-lab/docs/validation.md) |
 
-> Los repositorios se publicarán progresivamente. No incluyo información privada de empresas, usuarios ni servicios.
+Las evidencias locales están fechadas el 21/12/2026. Estos proyectos son laboratorios personales, no infraestructura de producción; no incluyo información privada de empresas, usuarios ni servicios. Las pruebas de CI se consultan en sus respectivos workflows y no sustituyen una validación funcional completa.
 
 ## 🔎 Calidad y seguridad del código
 

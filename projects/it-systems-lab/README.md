@@ -55,10 +55,10 @@ Opcionalmente, cambia los destinos:
 
 ## Próximas mejoras
 
-- Añadir pruebas automatizadas y una muestra de resultados sintéticos.
+- Ampliar las pruebas estáticas de CI con pruebas funcionales de diagnóstico.
 - Añadir casos de DHCP, impresoras, recursos compartidos y servicios.
 - Crear un entorno de laboratorio aislado con máquinas virtuales.
 
 ## Estado
 
-**Versión inicial:** documentación y script disponibles. No se han ejecutado pruebas en equipos del usuario ni se garantiza compatibilidad con todas las redes.
+**Versión inicial:** documentación y script disponibles; dos ejecuciones observadas en Windows PowerShell 5.1 el 21/12/2026, incluida la versión corregida. Los casos guiados son simulados; no se garantiza compatibilidad con todas las redes. Consulta las [evidencias y limitaciones](docs/validation.md).

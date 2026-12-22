@@ -45,7 +45,7 @@ El informe puede contener información sensible del equipo. No lo publiques sin 
 
 ## Estado
 
-**v0.1 — Publicado, pendiente de validación funcional en Windows.** No se presentan resultados ficticios como pruebas reales.
+**v0.1 — Publicado; ejecución inicial observada en Windows 11 Pro (21/12/2026).** Las pruebas iniciales de sintaxis y salvaguardas estáticas se ejecutan en CI. La exportación, la protección de sobrescritura y otros escenarios funcionales siguen pendientes. Consulta el [plan y evidencias](docs/validation.md).
 
 ## Próximas mejoras
 
