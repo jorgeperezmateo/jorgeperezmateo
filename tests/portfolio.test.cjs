@@ -32,4 +32,67 @@ assert.match(html, /id="terminal-form"/, 'Terminal form missing');
 assert.match(html, /id="terminal-output"/, 'Terminal output missing');
 assert.match(js, /textContent\s*=\s*value/, 'Terminal output must use textContent');
 assert.doesNotMatch(js, /\b(?:eval|Function)\s*\(/, 'Dynamic code execution is not allowed');
-console.log('Portfolio checks passed: JS syntax, HTML structure, anchors, assets and terminal safeguards.');
+
+
+const slugs = ['monitoring-lab', 'ansible-lab', 'terraform-lab', 'windows-it-automation', 'it-systems-lab'];
+const displayed = [...html.matchAll(/data-project="([^"]+)"/g)].map(match => match[1]);
+assert.deepEqual([...displayed].sort(), [...slugs].sort(), 'Each published project must appear exactly once');
+const repoRoot = path.resolve(root, '..');
+const base = 'https://github.com/jorgeperezmateo/jorgeperezmateo/';
+for (const slug of slugs) {
+  assert.ok(html.includes(base + 'tree/main/projects/' + slug), 'Missing project code link: ' + slug);
+  assert.ok(fs.existsSync(path.join(repoRoot, 'projects', slug, 'README.md')), 'Missing project README: ' + slug);
+}
+for (const [, target] of html.matchAll(/\bhref="([^"]+)"/g)) {
+  if (!target.startsWith(base)) continue;
+  const relative = target.slice(base.length).split('#')[0];
+  const repoPath = relative.replace(/^(?:tree|blob)\/main\//, '').replace(/^actions\/workflows\//, '.github/workflows/');
+  if (repoPath !== relative) {
+    assert.ok(fs.existsSync(path.join(repoRoot, repoPath)), 'Broken repository link: ' + repoPath);
+  }
+}
+for (const tag of html.matchAll(/<a\b[^>]*target="_blank"[^>]*>/g)) {
+  assert.match(tag[0], /rel="[^"]*noopener[^"]*"/, 'External link opens without noopener');
+}
+
+// Execute terminal behavior with a minimal DOM test double, without network or dependencies.
+const elements = new Map();
+for (const id of ['year', 'terminal-form', 'terminal-command', 'terminal-output']) {
+  elements.set(id, { children: [], value: '', textContent: '', scrollHeight: 55,
+    appendChild(node) { this.children.push(node); },
+    replaceChildren() { this.children = []; },
+    addEventListener(type, cb) { assert.equal(type, 'submit'); this.submit = cb; }
+  });
+}
+const document = {
+  getElementById(id) { return elements.get(id); },
+  createElement(tag) { assert.equal(tag, 'p'); return { textContent: '', className: '' }; }
+};
+vm.runInNewContext(js, { document, Date }, { filename: 'docs/script.js' });
+const form = elements.get('terminal-form');
+const input = elements.get('terminal-command');
+const output = elements.get('terminal-output');
+let prevented = false;
+function submit(command) {
+  input.value = command;
+  prevented = false;
+  form.submit({ preventDefault() { prevented = true; } });
+  assert.equal(prevented, true);
+  assert.equal(input.value, '');
+  return output.children.map(node => node.textContent);
+}
+assert.match(submit(' HELP ').join('\n'), /whoami/);
+assert.match(submit('whoami').join('\n'), /Jorge Pérez Mateo/);
+assert.match(submit('skills').join('\n'), /Terraform/);
+const results = submit('projects').join('\n');
+for (const title of ['Observabilidad HTTP y Windows', 'Gestión de configuración Linux', 'Infraestructura como código local', 'Windows IT Automation Toolkit', 'Sistemas y diagnóstico de redes']) {
+  assert.ok(results.includes(title), 'Missing terminal project: ' + title);
+}
+assert.match(submit('contact').join('\n'), /LinkedIn/);
+for (const cmd of ['unknown', 'constructor', '__proto__', '<img src=x onerror=alert(1)>']) {
+  assert.match(submit(cmd).at(-1), /Comando no disponible/);
+}
+assert.equal(output.scrollTop, output.scrollHeight);
+assert.deepEqual(submit('clear'), []);
+assert.deepEqual(submit('   '), []);
+console.log('Portfolio checks passed: structure, anchors, assets, five project links, workflow links, safe terminal behavior and unknown commands.');
