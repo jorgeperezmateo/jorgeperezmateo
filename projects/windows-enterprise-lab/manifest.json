@@ -1,0 +1,43 @@
+{
+  "domain": "jpm-lab.test",
+  "netbios": "JPM-LAB",
+  "network": "192.168.77.0/24",
+  "gateway": null,
+  "hosts": [
+    {
+      "name": "JPM-DC1",
+      "role": "domain-controller",
+      "ip": "192.168.77.10",
+      "dns": "192.168.77.10",
+      "ramGiB": 4
+    },
+    {
+      "name": "JPM-FS1",
+      "role": "file-server",
+      "ip": "192.168.77.20",
+      "dns": "192.168.77.10",
+      "ramGiB": 4
+    },
+    {
+      "name": "JPM-CL1",
+      "role": "client",
+      "ip": "192.168.77.30",
+      "dns": "192.168.77.10",
+      "ramGiB": 8
+    }
+  ],
+  "share": {
+    "name": "JPM-TeamData",
+    "path": "C:\\JPM-Lab-TeamData",
+    "encrypt": true,
+    "permissions": {
+      "LAB-Helpdesk": "modify",
+      "LAB-Observability": "read"
+    }
+  },
+  "gpo": {
+    "name": "JPM-Lab-Workstation-Lock",
+    "target": "OU=Workstations,OU=JPM-Lab,DC=jpm-lab,DC=test",
+    "inactivitySeconds": 300
+  }
+}

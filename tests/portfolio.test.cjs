@@ -41,7 +41,7 @@ assert.equal((html.match(/class="panel case"/g) || []).length, 3, 'Expected exac
 assert.match(html, /155,17 GiB/, 'Missing verified incident metric');
 assert.match(html, /actions\/runs\/50999876867/, 'Missing historical Kubernetes integration run');
 assert.match(html, /Estado final 3\/3 réplicas disponibles/, 'Missing Kubernetes validation scope');
-const slugs = ['monitoring-lab', 'ansible-lab', 'terraform-lab', 'windows-it-automation', 'it-systems-lab', 'identity-access-lab', 'kubernetes-lab', 'linux-security-lab', 'backup-recovery-lab'];
+const slugs = ['monitoring-lab', 'ansible-lab', 'terraform-lab', 'windows-it-automation', 'it-systems-lab', 'identity-access-lab', 'windows-enterprise-lab', 'kubernetes-lab', 'linux-security-lab', 'backup-recovery-lab'];
 const displayed = [...html.matchAll(/data-project="([^"]+)"/g)].map(match => match[1]);
 assert.deepEqual([...displayed].sort(), [...slugs].sort(), 'Each published project must appear exactly once');
 const repoRoot = path.resolve(root, '..');
@@ -92,7 +92,7 @@ assert.match(submit(' HELP ').join('\n'), /whoami/);
 assert.match(submit('whoami').join('\n'), /Jorge Pérez Mateo/);
 assert.match(submit('skills').join('\n'), /Terraform/);
 const results = submit('projects').join('\n');
-for (const title of ['Observabilidad HTTP y Windows', 'Gestión de configuración Linux', 'Infraestructura como código local', 'Windows IT Automation Toolkit', 'Sistemas y diagnóstico de redes', 'Identidades: Active Directory y Azure RBAC', "Kubernetes: despliegue y recuperación", "Auditoría de seguridad Linux", "Copias y recuperación verificada"]) {
+for (const title of ['Observabilidad HTTP y Windows', 'Gestión de configuración Linux', 'Infraestructura como código local', 'Windows IT Automation Toolkit', 'Sistemas y diagnóstico de redes', 'Identidades: Active Directory y Azure RBAC', "Infraestructura empresarial Windows", "Kubernetes: despliegue y recuperación", "Auditoría de seguridad Linux", "Copias y recuperación verificada"]) {
   assert.ok(results.includes(title), 'Missing terminal project: ' + title);
 }
 assert.match(submit('contact').join('\n'), /LinkedIn/);
@@ -102,9 +102,9 @@ for (const cmd of ['unknown', 'constructor', '__proto__', '<img src=x onerror=al
 assert.equal(output.scrollTop, output.scrollHeight);
 assert.deepEqual(submit('clear'), []);
 assert.deepEqual(submit('   '), []);
-console.log('Portfolio checks passed: structure, anchors, assets, nine project links, workflow links, safe terminal behavior and unknown commands.');
+console.log('Portfolio checks passed: structure, anchors, assets, ten project links, workflow links, safe terminal behavior and unknown commands.');
 
-// English entry point: language switch, nine projects, links and scope.
+// English entry point: language switch, ten projects, links and scope.
 const english = fs.readFileSync(path.join(root, 'en.html'), 'utf8');
 assert.match(english, /<html[^>]+lang="en"/);
 assert.match(html, /href="en.html" lang="en" hreflang="en"/);
@@ -115,6 +115,8 @@ assert.equal(new Set(enIds).size,enIds.length);
 for(const [,target] of english.matchAll(/\bhref="#([^"]+)"/g)) assert.ok(enIds.includes(target),'Broken English anchor: '+target);
 for(const slug of slugs) assert.ok(english.includes(base+'tree/main/projects/'+slug));
 assert.match(english,/AD DS and Azure deployment pending/);
+assert.match(english,/Offline design and tests; Windows deployment pending/);
+assert.match(html,/Diseño y pruebas offline · despliegue Windows pendiente/);
 assert.match(english,/final 3\/3 available/);
 assert.match(english,/Synthetic fixture tests/);
 assert.match(english,/2\/2 matching SHA-256 hashes; corruption detected/);

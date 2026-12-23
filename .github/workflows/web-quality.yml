@@ -23,6 +23,9 @@ jobs:
       - name: Verify offline identity lab model
         run: node --test projects/identity-access-lab/model.test.cjs
 
+      - name: Verify offline Windows enterprise lab model
+        run: node --test projects/windows-enterprise-lab/plan.test.cjs
+
       - name: Test infrastructure lab fixtures and backup recovery
         run: python3 tests/platform_labs_test.py
   kubernetes-integration:
