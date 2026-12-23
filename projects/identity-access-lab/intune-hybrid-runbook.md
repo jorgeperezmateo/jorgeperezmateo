@@ -1,6 +1,6 @@
 # Piloto de Microsoft Intune y diseño híbrido
 
-Estado: diagnóstico offline validado con capturas sintéticas. No hay inscripción, licencia activada, política publicada ni sincronización efectiva. No se toca el laboratorio Windows ya validado.
+Estado: diagnóstico offline validado con capturas sintéticas. El 24/12/2026 Entra mostró `No account skus found` y el estado del tenant Intune devolvió `401 No Permission`. No hay inscripción, licencia activada, política publicada ni sincronización efectiva. No iniciar el piloto hasta disponer de licencia válida y permisos comprobados. No se toca el laboratorio Windows ya validado.
 
 ## 1. Arquitectura del piloto
 

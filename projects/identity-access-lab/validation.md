@@ -34,4 +34,20 @@ Observación directa en los portales Azure y Entra sobre una suscripción person
 | LAB-Helpdesk | Grupo de seguridad cloud, membresía Assigned |
 | LAB-Observability | Grupo de seguridad cloud, membresía Assigned |
 
-Ambos grupos Entra se crearon sin miembros ni propietarios seleccionados. No se desplegaron VMs, almacenamiento ni otros recursos facturables; no se modificó la modalidad de facturación. No se aplicaron roles RBAC, ni se crearon usuarios de prueba, ni se ejecutó el evaluador contra la API real. La verificación de autorización efectiva, Intune e identidad híbrida permanece pendiente. Se omiten identificadores, cuenta, credenciales y capturas sin anonimizar.
+Ambos grupos Entra se crearon sin miembros ni propietarios seleccionados. No se desplegaron VMs, almacenamiento ni otros recursos facturables; no se modificó la modalidad de facturación. En esta fase inicial no se aplicaron roles RBAC, ni se crearon usuarios de prueba, ni se ejecutó el evaluador contra la API real. La verificación de autorización efectiva, Intune e identidad híbrida permanece pendiente. Se omiten identificadores, cuenta, credenciales y capturas sin anonimizar.
+
+
+## Azure RBAC real — 24/12/2026
+
+Se verificaron los dos ámbitos vacíos (0 recursos listados) y se aplicaron dos asignaciones de rol integrado Reader por el portal Azure IAM, sin ámbitos de suscripción ni roles privilegiados nuevos.
+
+| Grupo | Ámbito directo | Papel observado | Comprobación en el ámbito contrario |
+| --- | --- | --- | --- |
+| LAB-Helpdesk | rg-lab-support | Reader, This resource, condición None | rg-lab-monitoring: Role assignments (0), Deny assignments (0) |
+| LAB-Observability | rg-lab-monitoring | Reader, This resource, condición None | rg-lab-support: Role assignments (0), Deny assignments (0) |
+
+Listas IAM de cada grupo de recursos: una asignación directa Reader al grupo dedicado y el Owner preexistente heredado de la suscripción. Las comprobaciones cruzadas se realizaron con Check access, Current role assignments. No se crearon usuarios ni se probaron peticiones autenticadas como ellos. No se ejecutó Bicep ni el evaluador de CLI sobre datos reales. El acceso efectivo de usuario sigue pendiente.
+
+## Comprobación previa Intune — 24/12/2026
+
+El portal de Entra mostró plan Free, 1 usuario y 2 grupos; Licenses > All products indicó `No account skus found`. El centro de administración Intune permitió abrir el inicio, pero Tenant admin > Tenant status devolvió `401 No Permission`. No se puede verificar el servicio MDM operativo; no se activó ninguna prueba, licencia, política ni inscripción. No se modificó AD DS ni la facturación. La cuenta Azure mostraba 200 USD de crédito disponible al abrir el portal.
