@@ -13,12 +13,25 @@ Resultado observado en Node.js 24: **6 pruebas correctas, 0 fallos**. La comprob
 
 ## Validación integrada — 23/12/2026
 
-El [laboratorio empresarial Windows](../windows-enterprise-lab/validation.md) documenta la promoción AD DS, DNS A/SRV, creación del fixture, GPO efectiva, acceso SMB de las tres identidades y deshabilitación final. Se resolvió la localización del grupo predeterminado mediante su RID 513. El resultado comunicado de la última inspección fue correcto; no se conserva un informe completo de dcdiag ni una prueba real de colisiones. Las seis pruebas de la primera fase siguen siendo offline. Bicep y la autorización efectiva en Azure permanecen pendientes, sin despliegue cloud.
+El [laboratorio empresarial Windows](../windows-enterprise-lab/validation.md) documenta la promoción AD DS, DNS A/SRV, creación del fixture, GPO efectiva, acceso SMB de las tres identidades y deshabilitación final. Se resolvió la localización del grupo predeterminado mediante su RID 513. El resultado comunicado de la última inspección fue correcto; no se conserva un informe completo de dcdiag ni una prueba real de colisiones. Las seis pruebas de la primera fase siguen siendo offline. En esta fase integrada no se desplegó infraestructura cloud.
 
 ## Preparación Azure — 23/12/2026
 
-22 pruebas nuevas de Node.js 24 ejecutadas localmente: 22 correctas, 0 fallos. Cubren discrepancias de tenant/suscripción/grupo, ausencia de Reader, herencias, permisos inesperados, entradas incompletas y contrato ARM sintético. Se incorpora compilación Bicep y validación del ARM emitido a CI; consultar el resultado de GitHub Actions. No se ha accedido a un tenant real ni probado el procedimiento de Azure CLI. No se han creado recursos, concedido permisos ni sincronizado AD. Ver [guía](azure-runbook.md).
+22 pruebas nuevas de Node.js 24 ejecutadas localmente: 22 correctas, 0 fallos. Cubren discrepancias de tenant/suscripción/grupo, ausencia de Reader, herencias, permisos inesperados, entradas incompletas y contrato ARM sintético. Se incorpora compilación Bicep y validación del ARM emitido a CI; consultar el resultado de GitHub Actions. Estas pruebas fueron offline y no ejecutaron el procedimiento de Azure CLI ni concedieron permisos. Ver [guía](azure-runbook.md).
 
 ## Preparación Intune e híbrido — 23/12/2026
 
 16 pruebas nuevas en Node.js 24: 16 correctas, 0 fallos. Capturas sintéticas de dsregcmd: contexto del tenant y dispositivo, flags de unión, autenticación, MDM URL, entradas incompletas/duplicadas y salida sin identificadores. La presencia de MDM URL nunca certifica inscripción ni cumplimiento. CI ejecuta las mismas pruebas. No se ha inscrito ningún dispositivo, aplicado perfiles, contratado licencias ni conectado Entra Connect. El procedimiento real y los criterios pendientes se describen en [Intune e híbrido](intune-hybrid-runbook.md).
+
+## Preparación cloud real — 23/12/2026
+
+Observación directa en los portales Azure y Entra sobre una suscripción personal de laboratorio activa y Entra Free. Se crearon y verificaron en las listas los siguientes objetos ficticios:
+
+| Objeto | Resultado observado |
+| --- | --- |
+| rg-lab-support | Grupo de recursos en Spain Central |
+| rg-lab-monitoring | Grupo de recursos en Spain Central |
+| LAB-Helpdesk | Grupo de seguridad cloud, membresía Assigned |
+| LAB-Observability | Grupo de seguridad cloud, membresía Assigned |
+
+Ambos grupos Entra se crearon sin miembros ni propietarios seleccionados. No se desplegaron VMs, almacenamiento ni otros recursos facturables; no se modificó la modalidad de facturación. No se aplicaron roles RBAC, ni se crearon usuarios de prueba, ni se ejecutó el evaluador contra la API real. La verificación de autorización efectiva, Intune e identidad híbrida permanece pendiente. Se omiten identificadores, cuenta, credenciales y capturas sin anonimizar.
