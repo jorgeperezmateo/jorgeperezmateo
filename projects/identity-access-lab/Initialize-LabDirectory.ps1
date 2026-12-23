@@ -59,7 +59,8 @@ foreach ($user in $users) {
         if ($existing[0].DistinguishedName -ne "CN=$name,$usersOu" -or $existing[0].Enabled) {
             throw "Unexpected existing user: $name"
         }
-        $permitted = @('Domain Users')
+        # Resolve the default domain group by well-known RID, not its localized display name.
+        $permitted = @((Get-ADGroup -Identity "$($domain.DomainSID)-513" -Server $server).Name)
         if ($user.Group) { $permitted += $user.Group }
         foreach ($membership in @(Get-ADPrincipalGroupMembership -Identity $existing[0] -Server $server)) {
             if ($membership.Name -notin $permitted) { throw "Unexpected membership for $name" }
