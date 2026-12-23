@@ -11,4 +11,6 @@ Resultado observado en Node.js 24: **6 pruebas correctas, 0 fallos**. La comprob
 | Rechazo de entradas | Ámbitos amplios y roles privilegiados |
 | Invariantes | Dominio de prueba fijo, usuarios deshabilitados, nombres y grupos válidos |
 
-La verificación funcional pendiente incluye arranque de AD DS, diagnóstico DNS, aplicación idempotente del script, prueba de colisión, GPO efectiva en cliente, compilación Bicep y verificación de permisos efectivos en Azure autorizado. No existen aún evidencias de estas ejecuciones.
+## Validación integrada — 23/12/2026
+
+El [laboratorio empresarial Windows](../windows-enterprise-lab/validation.md) documenta la promoción AD DS, DNS A/SRV, creación del fixture, GPO efectiva, acceso SMB de las tres identidades y deshabilitación final. Se resolvió la localización del grupo predeterminado mediante su RID 513. El resultado comunicado de la última inspección fue correcto; no se conserva un informe completo de dcdiag ni una prueba real de colisiones. Las seis pruebas de la primera fase siguen siendo offline. Bicep y la autorización efectiva en Azure permanecen pendientes, sin despliegue cloud.

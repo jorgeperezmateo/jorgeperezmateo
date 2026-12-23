@@ -37,7 +37,9 @@ El plan es determinista y no hace llamadas de red, escribe archivos, crea identi
 
 La prueba comprueba también denegación modelada de escritura, borrado, lectura de datos y modificación de roles, y rechaza ámbitos amplios, nombres peligrosos, duplicados y cuentas habilitadas. Es un modelo cerrado para enseñar principios, **no un motor de autorización**: no evalúa los permisos heredados, deny assignments, condiciones, grupos transitivos, identidades reales ni accesos efectivos. El estado deshabilitado es del fixture AD, no un estado de Entra.
 
-## Fase 2: Active Directory real (pendiente de ejecución)
+## Fase 2: Active Directory real (validado en el laboratorio integrado)
+
+La ejecución real del fixture, la GPO y las pruebas de acceso se documentan en [el laboratorio empresarial Windows](../windows-enterprise-lab/validation.md), 23/12/2026.
 
 Utilizar una VM Windows Server con licencia/evaluación autorizada dentro de una red virtual aislada (no unida a redes profesionales). Crear snapshot antes de instalar el rol y antes de aplicar cambios. Nunca ejecutar en el host, en un dominio corporativo o en la red del trabajo.
 
@@ -61,9 +63,9 @@ Sin `-Apply` el script es de solo lectura. Comprueba dominio, bosque y rol de co
 
 4. Verificar de forma independiente mediante AD Users and Computers: OUs correctas, tres cuentas deshabilitadas, dos grupos globales de seguridad no privilegiados, pertenencias exactas y cero elementos faltantes en la nueva inspección. No publicar SID, DN de usuarios reales, credenciales ni datos de red.
 
-### Ejercicio de GPO (pendiente)
+### Ejercicio de GPO (validado en JPM-CL1)
 
-En Group Policy Management crear una GPO sin enlazar y revisar su configuración. En una segunda VM cliente aislada, unir un equipo de prueba al dominio usando cuenta ficticia autorizada creada específicamente para la prueba; mover **solo ese objeto de equipo** a la OU Workstations. Enlazar la GPO únicamente a Workstations, configurar una política de equipo de bloqueo de sesión por inactividad, y verificar con `gpresult /r` y la política efectiva de la VM. No enlazar en la raíz del dominio ni a Domain Controllers; no editar Default Domain Policy. Retirar el enlace después de la prueba. No se ha comprobado aún la aplicación ni el procedimiento completo.
+En Group Policy Management crear una GPO sin enlazar y revisar su configuración. En una segunda VM cliente aislada, unir un equipo de prueba al dominio usando cuenta ficticia autorizada creada específicamente para la prueba; mover **solo ese objeto de equipo** a la OU Workstations. Enlazar la GPO únicamente a Workstations, configurar una política de equipo de bloqueo de sesión por inactividad, y verificar con `gpresult /r` y la política efectiva de la VM. No enlazar en la raíz del dominio ni a Domain Controllers; no editar Default Domain Policy. Conservar el enlace únicamente para la demostración en la OU de prueba; retirar al desmantelar el laboratorio. El ejercicio de cinco minutos fue aplicado y observado en JPM-CL1 según el operador.
 
 ## Fase 3: Azure RBAC (plan y plantilla opcional, sin despliegue)
 
@@ -74,6 +76,6 @@ Lectura de control no implica lectura de datos de una cuenta de almacenamiento; 
 ## Estado de validación
 
 - Modelo local: pruebas Node.js, sin red ni credenciales.
-- Script PowerShell: sintaxis/análisis estático mediante CI general del repositorio; **sin ejecución contra AD DS**.
-- GPO, unión al dominio, inicio de sesión, Azure/Bicep: pendientes de un entorno aislado autorizado.
+- Script PowerShell: sintaxis/análisis estático mediante CI general del repositorio; fixture ejecutado en AD DS aislado, con adaptación para la localización del grupo predeterminado.
+- GPO, unión al dominio e identidades: validadas en el laboratorio Windows integrado. Azure/Bicep siguen sin despliegue ni validación real.
 - [Evidencias de pruebas locales](validation.md).
