@@ -117,5 +117,7 @@ for(const slug of slugs) assert.ok(english.includes(base+'tree/main/projects/'+s
 assert.match(english,/AD DS and Azure deployment pending/);
 assert.match(english,/final 3\/3 available/);
 assert.match(english,/Synthetic fixture tests/);
-assert.match(english,/Functional tests with fictitious data/);
+assert.match(english,/2\/2 matching SHA-256 hashes; corruption detected/);
+assert.match(html,/2\/2 hashes idénticos · corrupción detectada/);
+assert.match(english,/Local and CI validation; fictitious data/);
 console.log('English portfolio checks passed.');
