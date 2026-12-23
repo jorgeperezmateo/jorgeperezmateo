@@ -41,3 +41,23 @@ jobs:
           kubectl version --client
       - name: Exercise disposable cluster
         run: bash projects/kubernetes-lab/smoke.sh
+  azure-offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: '22'
+      - name: Test offline Azure readiness
+        run: node --test projects/identity-access-lab/azure-readiness.test.cjs
+      - name: Compile and verify Reader template without Azure login
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --retry 3 'https://github.com/Azure/bicep/releases/download/v0.50.24/bicep-linux-x64' --output "$RUNNER_TEMP/bicep"
+          printf '%s  %s\n' '34ed5bae619f0f3ed2a131ea8b297a4a7236ca848ff31118a36732b52885a01f' "$RUNNER_TEMP/bicep" | sha256sum --check
+          chmod +x "$RUNNER_TEMP/bicep"
+          "$RUNNER_TEMP/bicep" build projects/identity-access-lab/azure-reader.bicep --stdout --no-restore > "$RUNNER_TEMP/azure-reader.json"
+          node projects/identity-access-lab/azure-readiness.cjs --template "$RUNNER_TEMP/azure-reader.json"
