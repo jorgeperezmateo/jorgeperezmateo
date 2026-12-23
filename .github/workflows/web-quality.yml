@@ -53,6 +53,8 @@ jobs:
           node-version: '22'
       - name: Test offline Azure readiness
         run: node --test projects/identity-access-lab/azure-readiness.test.cjs
+      - name: Test offline Entra device readiness
+        run: node --test projects/identity-access-lab/device-readiness.test.cjs
       - name: Compile and verify Reader template without Azure login
         run: |
           set -euo pipefail

@@ -18,3 +18,7 @@ El [laboratorio empresarial Windows](../windows-enterprise-lab/validation.md) do
 ## Preparación Azure — 23/12/2026
 
 22 pruebas nuevas de Node.js 24 ejecutadas localmente: 22 correctas, 0 fallos. Cubren discrepancias de tenant/suscripción/grupo, ausencia de Reader, herencias, permisos inesperados, entradas incompletas y contrato ARM sintético. Se incorpora compilación Bicep y validación del ARM emitido a CI; consultar el resultado de GitHub Actions. No se ha accedido a un tenant real ni probado el procedimiento de Azure CLI. No se han creado recursos, concedido permisos ni sincronizado AD. Ver [guía](azure-runbook.md).
+
+## Preparación Intune e híbrido — 23/12/2026
+
+16 pruebas nuevas en Node.js 24: 16 correctas, 0 fallos. Capturas sintéticas de dsregcmd: contexto del tenant y dispositivo, flags de unión, autenticación, MDM URL, entradas incompletas/duplicadas y salida sin identificadores. La presencia de MDM URL nunca certifica inscripción ni cumplimiento. CI ejecuta las mismas pruebas. No se ha inscrito ningún dispositivo, aplicado perfiles, contratado licencias ni conectado Entra Connect. El procedimiento real y los criterios pendientes se describen en [Intune e híbrido](intune-hybrid-runbook.md).
