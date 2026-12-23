@@ -1,6 +1,6 @@
 # Azure y Microsoft Entra ID: preparación y comprobación
 
-Estado: diseño y pruebas offline; ningún tenant creado, ningún permiso cloud concedido y ningún recurso desplegado por este laboratorio. No se conecta el dominio AD DS `jpm-lab.test` a Internet ni se sincroniza con Entra.
+Estado: diseño y pruebas offline completados; base cloud real preparada en un tenant personal (dos grupos de recursos vacíos y dos grupos de seguridad sin miembros); ningún rol cloud concedido, ningún despliegue Bicep ni autorización efectiva verificada. No se conecta el dominio AD DS `jpm-lab.test` a Internet ni se sincroniza con Entra.
 
 ## 1. Pruebas sin cuenta cloud
 
@@ -19,11 +19,11 @@ node projects/identity-access-lab/azure-readiness.cjs --template azure-reader.lo
 
 La plantilla compilada solo puede contener una asignación Reader a un grupo, a ámbito del grupo de recursos. La compilación no concede permisos ni demuestra que Azure acepte un despliegue. Eliminar el JSON local cuando ya no se necesite; no incluirlo en commits.
 
-## 2. Práctica real opcional, pendiente
+## 2. Práctica real opcional, base preparada
 
 Requisitos: tenant personal dedicado y autorizado, suscripción de laboratorio ya existente, Azure CLI y Node.js. No utilizar cuentas laborales, no activar trials ni crear recursos facturables automáticamente. Revisar condiciones de elegibilidad, renovación, límites y facturación antes de activar cualquier servicio. Entra, Azure RBAC e Intune son productos distintos; la licencia necesaria depende del ejercicio.
 
-En portal.azure.com y entra.microsoft.com, comprobar el tenant y suscripción explícitamente. Solo utilizar identidades ficticias y grupos de seguridad dedicados. La práctica propuesta utiliza `rg-lab-support` y `rg-lab-monitoring`, sin VMs ni almacenamiento. Si no existen, parar: crearlos y asignar permisos queda fuera del procedimiento de lectura. Para la prueba Reader, una asignación real requiere autorización específica del entorno y ámbito; no ejecutar despliegues automáticamente.
+En portal.azure.com y entra.microsoft.com, comprobar el tenant y suscripción explícitamente. Solo utilizar identidades ficticias y grupos de seguridad dedicados. La práctica propuesta utiliza `rg-lab-support` y `rg-lab-monitoring`, sin VMs ni almacenamiento. Se verificó su existencia en portal el 23/12/2026, junto con los grupos de seguridad LAB-Helpdesk y LAB-Observability. Si no existen en una futura ejecución, parar: crearlos y asignar permisos queda fuera del procedimiento de lectura. Para la prueba Reader, una asignación real requiere autorización específica del entorno y ámbito; no ejecutar despliegues automáticamente.
 
 ### Inspección de solo lectura (PowerShell, tras autenticarse manualmente en la cuenta personal)
 

@@ -67,9 +67,11 @@ Sin `-Apply` el script es de solo lectura. Comprueba dominio, bosque y rol de co
 
 En Group Policy Management crear una GPO sin enlazar y revisar su configuración. En una segunda VM cliente aislada, unir un equipo de prueba al dominio usando cuenta ficticia autorizada creada específicamente para la prueba; mover **solo ese objeto de equipo** a la OU Workstations. Enlazar la GPO únicamente a Workstations, configurar una política de equipo de bloqueo de sesión por inactividad, y verificar con `gpresult /r` y la política efectiva de la VM. No enlazar en la raíz del dominio ni a Domain Controllers; no editar Default Domain Policy. Conservar el enlace únicamente para la demostración en la OU de prueba; retirar al desmantelar el laboratorio. El ejercicio de cinco minutos fue aplicado y observado en JPM-CL1 según el operador.
 
-## Fase 3: Azure RBAC (plan y plantilla opcional, sin despliegue)
+## Fase 3: Azure RBAC (base cloud preparada; roles pendientes)
 
 El archivo [azure-reader.bicep](azure-reader.bicep) define una asignación **Reader** a un grupo Entra existente en un grupo de recursos existente. No solicita información de cuenta ni crea máquinas, redes, grupos de recursos o suscripciones. CI compila Bicep sin autenticación y comprueba el contrato de la plantilla; nunca la despliega. [Guía Azure y Entra](azure-runbook.md): pruebas offline y procedimiento opcional de inspección de solo lectura. Nunca desplegar sobre un tenant de empresa. Un despliegue real cambiaría permisos y requiere aprobación separada, verificación del tenant/ámbito y del grupo de destino. No prometer coste cero si posteriormente se crean recursos de Azure.
+
+El 23/12/2026 se verificaron en los portales personales dos grupos de recursos vacíos en Spain Central y los grupos Entra LAB-Helpdesk y LAB-Observability, de seguridad y membresía asignada, creados sin miembros. No se asignaron roles ni se validó autorización efectiva. Consultar [evidencias](validation.md).
 
 Lectura de control no implica lectura de datos de una cuenta de almacenamiento; la evaluación efectiva depende de todas las asignaciones del usuario, herencias y políticas. Consultar [asignaciones Azure RBAC](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments), [plantillas de roles](https://learn.microsoft.com/azure/role-based-access-control/role-assignments-template), [AD DS](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/) y [cmdlets AD](https://learn.microsoft.com/en-us/powershell/module/activedirectory/).
 
@@ -81,5 +83,5 @@ Lectura de control no implica lectura de datos de una cuenta de almacenamiento; 
 
 - Modelo local: pruebas Node.js, sin red ni credenciales.
 - Script PowerShell: sintaxis/análisis estático mediante CI general del repositorio; fixture ejecutado en AD DS aislado, con adaptación para la localización del grupo predeterminado.
-- GPO, unión al dominio e identidades: validadas en el laboratorio Windows integrado. Azure: validación offline de la plantilla y de capturas sintéticas; sin despliegue ni validación real de permisos.
+- GPO, unión al dominio e identidades: validadas en el laboratorio Windows integrado. Azure: validación offline de la plantilla y de capturas sintéticas; base cloud real creada y verificada en portal; sin despliegue de Bicep ni validación real de permisos.
 - [Evidencias de pruebas locales](validation.md).
