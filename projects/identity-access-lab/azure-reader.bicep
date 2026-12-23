@@ -1,4 +1,4 @@
-// Optional real Azure deployment template; not run by this lab or CI.
+// Optional real Azure deployment template; compiled offline in CI, never deployed.
 // Deploy only to a separately authorized existing lab resource group.
 // Parameter is an existing Microsoft Entra security group's object ID.
 targetScope = 'resourceGroup'

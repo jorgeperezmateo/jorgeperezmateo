@@ -14,3 +14,7 @@ Resultado observado en Node.js 24: **6 pruebas correctas, 0 fallos**. La comprob
 ## Validación integrada — 23/12/2026
 
 El [laboratorio empresarial Windows](../windows-enterprise-lab/validation.md) documenta la promoción AD DS, DNS A/SRV, creación del fixture, GPO efectiva, acceso SMB de las tres identidades y deshabilitación final. Se resolvió la localización del grupo predeterminado mediante su RID 513. El resultado comunicado de la última inspección fue correcto; no se conserva un informe completo de dcdiag ni una prueba real de colisiones. Las seis pruebas de la primera fase siguen siendo offline. Bicep y la autorización efectiva en Azure permanecen pendientes, sin despliegue cloud.
+
+## Preparación Azure — 23/12/2026
+
+22 pruebas nuevas de Node.js 24 ejecutadas localmente: 22 correctas, 0 fallos. Cubren discrepancias de tenant/suscripción/grupo, ausencia de Reader, herencias, permisos inesperados, entradas incompletas y contrato ARM sintético. Se incorpora compilación Bicep y validación del ARM emitido a CI; consultar el resultado de GitHub Actions. No se ha accedido a un tenant real ni probado el procedimiento de Azure CLI. No se han creado recursos, concedido permisos ni sincronizado AD. Ver [guía](azure-runbook.md).

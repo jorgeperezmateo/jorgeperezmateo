@@ -69,7 +69,7 @@ En Group Policy Management crear una GPO sin enlazar y revisar su configuración
 
 ## Fase 3: Azure RBAC (plan y plantilla opcional, sin despliegue)
 
-El archivo [azure-reader.bicep](azure-reader.bicep) define una asignación **Reader** a un grupo Entra existente en un grupo de recursos existente. No solicita información de cuenta ni crea máquinas, redes, grupos de recursos o suscripciones. No se ejecuta en CI. Antes de usarlo, revisar la plantilla con un entorno autorizado y compilarla con Bicep CLI; nunca desplegar sobre un tenant de empresa. No hay compilación Bicep ni validación Azure en esta primera fase. Un despliegue real cambiaría permisos y requiere aprobación separada, verificación del tenant/ámbito y del grupo de destino. No prometer coste cero si posteriormente se crean recursos de Azure.
+El archivo [azure-reader.bicep](azure-reader.bicep) define una asignación **Reader** a un grupo Entra existente en un grupo de recursos existente. No solicita información de cuenta ni crea máquinas, redes, grupos de recursos o suscripciones. CI compila Bicep sin autenticación y comprueba el contrato de la plantilla; nunca la despliega. [Guía Azure y Entra](azure-runbook.md): pruebas offline y procedimiento opcional de inspección de solo lectura. Nunca desplegar sobre un tenant de empresa. Un despliegue real cambiaría permisos y requiere aprobación separada, verificación del tenant/ámbito y del grupo de destino. No prometer coste cero si posteriormente se crean recursos de Azure.
 
 Lectura de control no implica lectura de datos de una cuenta de almacenamiento; la evaluación efectiva depende de todas las asignaciones del usuario, herencias y políticas. Consultar [asignaciones Azure RBAC](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments), [plantillas de roles](https://learn.microsoft.com/azure/role-based-access-control/role-assignments-template), [AD DS](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/) y [cmdlets AD](https://learn.microsoft.com/en-us/powershell/module/activedirectory/).
 
@@ -77,5 +77,5 @@ Lectura de control no implica lectura de datos de una cuenta de almacenamiento; 
 
 - Modelo local: pruebas Node.js, sin red ni credenciales.
 - Script PowerShell: sintaxis/análisis estático mediante CI general del repositorio; fixture ejecutado en AD DS aislado, con adaptación para la localización del grupo predeterminado.
-- GPO, unión al dominio e identidades: validadas en el laboratorio Windows integrado. Azure/Bicep siguen sin despliegue ni validación real.
+- GPO, unión al dominio e identidades: validadas en el laboratorio Windows integrado. Azure: validación offline de la plantilla y de capturas sintéticas; sin despliegue ni validación real de permisos.
 - [Evidencias de pruebas locales](validation.md).
