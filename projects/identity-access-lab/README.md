@@ -73,6 +73,10 @@ El archivo [azure-reader.bicep](azure-reader.bicep) define una asignación **Rea
 
 Lectura de control no implica lectura de datos de una cuenta de almacenamiento; la evaluación efectiva depende de todas las asignaciones del usuario, herencias y políticas. Consultar [asignaciones Azure RBAC](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments), [plantillas de roles](https://learn.microsoft.com/azure/role-based-access-control/role-assignments-template), [AD DS](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/) y [cmdlets AD](https://learn.microsoft.com/en-us/powershell/module/activedirectory/).
 
+## Fase 4: piloto Microsoft Intune e identidad híbrida (preparación offline)
+
+[Guía de Intune e híbrido](intune-hybrid-runbook.md): plan de un cliente cloud-only desechable, diagnóstico de unión a Entra sin escribir datos, alcance mínimo de políticas, bloqueo por inactividad de 300 segundos, cumplimiento y reversión. El diagnóstico no certifica inscripción MDM. Se propone un segundo bosque aislado para explorar Entra Connect en staging; no se ha conectado, inscrito ni sincronizado ningún equipo.
+
 ## Estado de validación
 
 - Modelo local: pruebas Node.js, sin red ni credenciales.
