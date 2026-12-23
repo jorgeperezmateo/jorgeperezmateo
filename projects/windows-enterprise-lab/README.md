@@ -1,6 +1,6 @@
 # Laboratorio empresarial Windows: Active Directory, GPO, archivos y recuperación
 
-Proyecto personal de infraestructura IT integrada. **Desplegado en Hyper-V con validación real parcial (23/12/2026).** Se han comprobado DNS A, aplicación GPO, configuración SMB/NTFS, acceso de solo lectura y recuperación de dos archivos. Consultar [evidencias y controles pendientes](validation.md). El objetivo es demostrar el flujo completo de un entorno pequeño sin tocar equipos de trabajo, datos personales ni Azure. Reutiliza el laboratorio de identidades y el de recuperación del repositorio.
+Proyecto personal de infraestructura IT integrada. **Desplegado y validado funcionalmente en Hyper-V (23/12/2026).** Tres VMs aisladas, DNS A/SRV, LDAP y SMB, GPO de bloqueo de cinco minutos, permisos efectivos para tres identidades, caída y recuperación de SMB y restauración de dos archivos con SHA-256 coincidente. Consultar [evidencias y límites](validation.md). El objetivo es demostrar el flujo completo de un entorno pequeño sin tocar equipos de trabajo, datos personales ni Azure. Reutiliza el laboratorio de identidades y el de recuperación del repositorio.
 
 ## Arquitectura
 
@@ -71,7 +71,7 @@ En AD Users and Computers mover exclusivamente el objeto de equipo JPM-CL1 a OU=
 
 En Group Policy Management del DC, crear la GPO JPM-Lab-Workstation-Lock, inicialmente sin enlazar. En Configuración del equipo > Directivas > Configuración de Windows > Configuración de seguridad > Directivas locales > Opciones de seguridad, activar **Inicio de sesión interactivo: límite de inactividad del equipo**, 300 segundos. Vincular solo a la OU Workstations. No editar Default Domain Policy ni enlazar a la raíz del dominio.
 
-Alternativa utilizada en el despliegue: configurar el DWORD InactivityTimeoutSecs = 300 mediante Set-GPRegistryValue en HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System dentro de la GPO y enlazarla solo a Workstations. Verificar tanto su aplicación como el bloqueo real; no dar ambos por equivalentes.
+Alternativa utilizada en el despliegue: configurar el DWORD InactivityTimeoutSecs = 300 mediante Set-GPRegistryValue en `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System` dentro de la GPO y enlazarla solo a Workstations. Verificar tanto su aplicación como el bloqueo real; no dar ambos por equivalentes.
 
 En JPM-CL1, con consola elevada dentro de la VM:
 
