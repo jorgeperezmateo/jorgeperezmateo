@@ -75,9 +75,9 @@ El 23/12/2026 se verificaron en los portales personales dos grupos de recursos v
 
 Lectura de control no implica lectura de datos de una cuenta de almacenamiento; la evaluación efectiva depende de todas las asignaciones del usuario, herencias y políticas. Consultar [asignaciones Azure RBAC](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments), [plantillas de roles](https://learn.microsoft.com/azure/role-based-access-control/role-assignments-template), [AD DS](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/) y [cmdlets AD](https://learn.microsoft.com/en-us/powershell/module/activedirectory/).
 
-## Fase 4: piloto Microsoft Intune e identidad híbrida (preparación offline)
+## Fase 4: piloto Microsoft Intune (cloud configurado, dispositivo pendiente)
 
-[Guía de Intune e híbrido](intune-hybrid-runbook.md): plan de un cliente cloud-only desechable, diagnóstico de unión a Entra sin escribir datos, alcance mínimo de políticas, bloqueo por inactividad de 300 segundos, cumplimiento y reversión. El diagnóstico no certifica inscripción MDM. Se propone un segundo bosque aislado para explorar Entra Connect en staging; no se ha conectado, inscrito ni sincronizado ningún equipo. El 24/12/2026 no se encontraron productos de licencia en Entra y el estado del tenant Intune devolvió 401 No Permission.
+[Guía de Intune e híbrido](intune-hybrid-runbook.md): plan de un cliente cloud-only desechable, diagnóstico de unión a Entra sin escribir datos, alcance mínimo de políticas, bloqueo por inactividad de 300 segundos, cumplimiento y reversión. El diagnóstico no certifica inscripción MDM. Se propone un segundo bosque aislado para explorar Entra Connect en staging; no se ha conectado, inscrito ni sincronizado ningún equipo. El 24/12/2026 el tenant Azure anterior no tenía licencias Intune y devolvió 401. Posteriormente, en un segundo tenant dedicado e independiente, se verificó Intune activo, se creó un usuario piloto licenciado y dos grupos de alcance, se publicó un perfil de cumplimiento (firewall y arranque seguro) asignado solo al grupo de usuario piloto y se creó el perfil de bloqueo de 300 segundos sin asignarlo. La inscripción, aplicación efectiva, despliegue de aplicaciones y sincronización híbrida siguen pendientes.
 
 ## Estado de validación
 

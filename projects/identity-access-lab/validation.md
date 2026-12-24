@@ -51,3 +51,18 @@ Listas IAM de cada grupo de recursos: una asignación directa Reader al grupo de
 ## Comprobación previa Intune — 24/12/2026
 
 El portal de Entra mostró plan Free, 1 usuario y 2 grupos; Licenses > All products indicó `No account skus found`. El centro de administración Intune permitió abrir el inicio, pero Tenant admin > Tenant status devolvió `401 No Permission`. No se puede verificar el servicio MDM operativo; no se activó ninguna prueba, licencia, política ni inscripción. No se modificó AD DS ni la facturación. La cuenta Azure mostraba 200 USD de crédito disponible al abrir el portal.
+
+
+## Intune: piloto cloud independiente — 24/12/2026
+
+El intento anterior corresponde al tenant Azure sin licencias. Se habilitó un **segundo tenant de laboratorio** independiente, sin conectarlo al AD DS ni al tenant Azure anterior. En el portal Intune se verificaron autoridad MDM Microsoft Intune, estado activo, región Europa y 25 licencias de evaluación. En Microsoft 365 se verificó la evaluación activa, facturación periódica desactivada, fecha de expiración visible y 2 de 25 licencias asignadas. No se contrató otro producto.
+
+| Objeto / configuración | Evidencia observada |
+| --- | --- |
+| Usuario de prueba cloud-only | Creación correcta, tipo Miembro, sin roles asignados, licencia Intune guardada |
+| JPM-MDM-Pilot | Grupo de seguridad cloud Assigned, un usuario piloto y cero dispositivos en el resumen de asignación |
+| JPM-MDM-Pilot-Devices | Grupo de seguridad cloud Assigned creado sin miembros |
+| JPM-Windows-Compliance-Pilot | Perfil de cumplimiento Windows creado correctamente, Secure Boot y firewall requeridos, marca no conforme inmediata, asignado solo a JPM-MDM-Pilot |
+| JPM-MDM-Lock | Perfil del catálogo Windows creado correctamente, límite de inactividad 300 segundos, sin asignaciones |
+
+No se ha inscrito ningún dispositivo ni se ha probado la aplicación de ninguna directiva. No se ha asignado el perfil de bloqueo, desplegado aplicaciones, probado autorización efectiva de usuario, activado Conditional Access, conectado Entra Connect ni modificado el laboratorio Windows previo. La evaluación de cumplimiento no configura por sí misma el firewall ni Secure Boot. Se omiten identificadores, credenciales, cuenta de facturación y datos personales. La siguiente prueba requiere una VM desechable y autenticación interactiva del usuario piloto.
