@@ -25,7 +25,7 @@ El [laboratorio empresarial Windows](../windows-enterprise-lab/validation.md) do
 
 ## Preparación cloud real — 23/12/2026
 
-Observación directa en los portales Azure y Entra sobre una suscripción personal de laboratorio activa y Entra Free. Se crearon y verificaron en las listas los siguientes objetos ficticios:
+Observación directa en los portales Azure y Entra sobre un entorno Azure de laboratorio. Se crearon y verificaron en las listas los siguientes objetos ficticios:
 
 | Objeto | Resultado observado |
 | --- | --- |
@@ -34,7 +34,7 @@ Observación directa en los portales Azure y Entra sobre una suscripción person
 | LAB-Helpdesk | Grupo de seguridad cloud, membresía Assigned |
 | LAB-Observability | Grupo de seguridad cloud, membresía Assigned |
 
-Ambos grupos Entra se crearon sin miembros ni propietarios seleccionados. No se desplegaron VMs, almacenamiento ni otros recursos facturables; no se modificó la modalidad de facturación. En esta fase inicial no se aplicaron roles RBAC, ni se crearon usuarios de prueba, ni se ejecutó el evaluador contra la API real. La verificación de autorización efectiva, Intune e identidad híbrida permanece pendiente. Se omiten identificadores, cuenta, credenciales y capturas sin anonimizar.
+Ambos grupos Entra se crearon sin miembros ni propietarios seleccionados. No se desplegaron VMs, almacenamiento ni otros recursos adicionales. En esta fase inicial no se aplicaron roles RBAC, ni se crearon usuarios de prueba, ni se ejecutó el evaluador contra la API real. La verificación de autorización efectiva, Intune e identidad híbrida permanece pendiente. Se omiten identificadores, cuentas, credenciales y capturas sin anonimizar.
 
 
 ## Azure RBAC real — 24/12/2026
@@ -48,21 +48,21 @@ Se verificaron los dos ámbitos vacíos (0 recursos listados) y se aplicaron dos
 
 Listas IAM de cada grupo de recursos: una asignación directa Reader al grupo dedicado y el Owner preexistente heredado de la suscripción. Las comprobaciones cruzadas se realizaron con Check access, Current role assignments. No se crearon usuarios ni se probaron peticiones autenticadas como ellos. No se ejecutó Bicep ni el evaluador de CLI sobre datos reales. El acceso efectivo de usuario sigue pendiente.
 
-## Comprobación previa Intune — 24/12/2026
+## Preparación Intune — 24/12/2026
 
-El portal de Entra mostró plan Free, 1 usuario y 2 grupos; Licenses > All products indicó `No account skus found`. El centro de administración Intune permitió abrir el inicio, pero Tenant admin > Tenant status devolvió `401 No Permission`. No se puede verificar el servicio MDM operativo; no se activó ninguna prueba, licencia, política ni inscripción. No se modificó AD DS ni la facturación. La cuenta Azure mostraba 200 USD de crédito disponible al abrir el portal.
+El entorno inicial no permitía comprobar la disponibilidad de Intune. Se preparó un entorno de laboratorio independiente, con una identidad ficticia y dos grupos piloto. Se comprobó la disponibilidad del servicio MDM y se creó un perfil de cumplimiento Windows (firewall y Secure Boot) y una directiva de bloqueo de 300 segundos. La evaluación de cumplimiento no configura por sí misma el firewall ni Secure Boot.
 
+## Intune: validación funcional — 24/12/2026
 
-## Intune: piloto cloud independiente — 24/12/2026
+Los resultados siguientes superan la fase de preparación anterior. Se realizaron en una VM Windows 11 independiente, con una identidad ficticia. El descubrimiento automático de MDM falló inicialmente; se resolvió mediante inscripción manual con el endpoint público de Microsoft.
 
-El intento anterior corresponde al tenant Azure sin licencias. Se habilitó un **segundo tenant de laboratorio** independiente, sin conectarlo al AD DS ni al tenant Azure anterior. En el portal Intune se verificaron autoridad MDM Microsoft Intune, estado activo, región Europa y 25 licencias de evaluación. En Microsoft 365 se verificó la evaluación activa, facturación periódica desactivada, fecha de expiración visible y 2 de 25 licencias asignadas. No se contrató otro producto.
-
-| Objeto / configuración | Evidencia observada |
+| Comprobación | Resultado y fuente |
 | --- | --- |
-| Usuario de prueba cloud-only | Creación correcta, tipo Miembro, sin roles asignados, licencia Intune guardada |
-| JPM-MDM-Pilot | Grupo de seguridad cloud Assigned, un usuario piloto y cero dispositivos en el resumen de asignación |
-| JPM-MDM-Pilot-Devices | Grupo de seguridad cloud Assigned creado sin miembros |
-| JPM-Windows-Compliance-Pilot | Perfil de cumplimiento Windows creado correctamente, Secure Boot y firewall requeridos, marca no conforme inmediata, asignado solo a JPM-MDM-Pilot |
-| JPM-MDM-Lock | Perfil del catálogo Windows creado correctamente, límite de inactividad 300 segundos, sin asignaciones |
+| Unión a Entra ID cloud-only | Operador: AzureAdJoined YES, DomainJoined NO, AzureAdPrt YES |
+| Inscripción y comunicación MDM | Configuración de Windows muestra gestión MDM y sincronización correcta; Intune lista la VM administrada |
+| Alcance | Portal: grupo de dispositivos con una sola VM y cumplimiento asignado al grupo de usuario piloto |
+| Cumplimiento | Intune: dispositivo y perfil piloto conformes |
+| Bloqueo | Límite de inactividad de 300 segundos; informe de configuración Correcto y bloqueo observado por el operador tras cinco minutos |
+| Distribución de aplicaciones | Microsoft PowerToys, Microsoft Store (new), Required para el grupo piloto; informe de aplicaciones administradas: Instalado; lanzamiento automático observado por el operador |
 
-No se ha inscrito ningún dispositivo ni se ha probado la aplicación de ninguna directiva. No se ha asignado el perfil de bloqueo, desplegado aplicaciones, probado autorización efectiva de usuario, activado Conditional Access, conectado Entra Connect ni modificado el laboratorio Windows previo. La evaluación de cumplimiento no configura por sí misma el firewall ni Secure Boot. Se omiten identificadores, credenciales, cuenta de facturación y datos personales. La siguiente prueba requiere una VM desechable y autenticación interactiva del usuario piloto.
+Los estados de cumplimiento proceden del portal; no se ha provocado un incumplimiento ni realizado una auditoría independiente por ajuste. Se omiten identificadores, nombres de cuentas, información de facturación y capturas sin anonimizar. No se aplicaron asignaciones globales. Pendientes: retirada, anillo de actualización, acceso condicional, sincronización híbrida y pruebas efectivas de usuario de Azure RBAC. Estas observaciones no son pruebas automatizadas.

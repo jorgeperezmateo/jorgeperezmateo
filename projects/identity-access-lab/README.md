@@ -75,13 +75,16 @@ El 23/12/2026 se verificaron en los portales personales dos grupos de recursos v
 
 Lectura de control no implica lectura de datos de una cuenta de almacenamiento; la evaluación efectiva depende de todas las asignaciones del usuario, herencias y políticas. Consultar [asignaciones Azure RBAC](https://learn.microsoft.com/en-us/azure/role-based-access-control/role-assignments), [plantillas de roles](https://learn.microsoft.com/azure/role-based-access-control/role-assignments-template), [AD DS](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/) y [cmdlets AD](https://learn.microsoft.com/en-us/powershell/module/activedirectory/).
 
-## Fase 4: piloto Microsoft Intune (cloud configurado, dispositivo pendiente)
+## Fase 4: piloto Microsoft Intune (validado)
 
-[Guía de Intune e híbrido](intune-hybrid-runbook.md): plan de un cliente cloud-only desechable, diagnóstico de unión a Entra sin escribir datos, alcance mínimo de políticas, bloqueo por inactividad de 300 segundos, cumplimiento y reversión. El diagnóstico no certifica inscripción MDM. Se propone un segundo bosque aislado para explorar Entra Connect en staging; no se ha conectado, inscrito ni sincronizado ningún equipo. El 24/12/2026 el tenant Azure anterior no tenía licencias Intune y devolvió 401. Posteriormente, en un segundo tenant dedicado e independiente, se verificó Intune activo, se creó un usuario piloto licenciado y dos grupos de alcance, se publicó un perfil de cumplimiento (firewall y arranque seguro) asignado solo al grupo de usuario piloto y se creó el perfil de bloqueo de 300 segundos sin asignarlo. La inscripción, aplicación efectiva, despliegue de aplicaciones y sincronización híbrida siguen pendientes.
+Se completó un piloto cloud-only en una VM Windows 11 de Hyper-V, con una identidad ficticia de laboratorio. Se verificaron la unión a Microsoft Entra ID, la inscripción manual MDM y la sincronización correcta. En Intune se observó el cumplimiento del perfil piloto, el estado correcto de la directiva de bloqueo de 300 segundos y la instalación requerida de Microsoft PowerToys. El operador confirmó el bloqueo por inactividad y el lanzamiento automático de la aplicación.
+
+Las directivas y la aplicación se limitaron a los grupos piloto pertinentes. [Guía de Intune e híbrido](intune-hybrid-runbook.md) y [evidencias](validation.md). No se ha configurado una unión híbrida, sincronizado AD DS con Entra ni demostrado inscripción automática o acceso condicional.
 
 ## Estado de validación
 
 - Modelo local: pruebas Node.js, sin red ni credenciales.
 - Script PowerShell: sintaxis/análisis estático mediante CI general del repositorio; fixture ejecutado en AD DS aislado, con adaptación para la localización del grupo predeterminado.
 - GPO, unión al dominio e identidades: validadas en el laboratorio Windows integrado. Azure: validación offline de la plantilla y de capturas sintéticas; base cloud y asignaciones Reader verificadas en portal; sin despliegue de Bicep ni prueba de autorización efectiva con usuarios.
-- [Evidencias de pruebas locales](validation.md).
+- Intune: piloto cloud-only validado funcionalmente; inscripción manual, cumplimiento, política de bloqueo e instalación requerida de una aplicación. Híbrido y retirada pendientes.
+- [Evidencias de validación](validation.md).
