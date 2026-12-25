@@ -37,11 +37,11 @@ assert.doesNotMatch(js, /\b(?:eval|Function)\s*\(/, 'Dynamic code execution is n
 assert.match(html, /id="casos"/, 'Recruiter case overview missing');
 assert.match(html, /Experiencia profesional<\/h3>/, 'Professional experience distinction missing');
 assert.match(html, /Práctica en laboratorios<\/h3>/, 'Lab distinction missing');
-assert.equal((html.match(/class="panel case"/g) || []).length, 3, 'Expected exactly three featured cases');
+assert.equal((html.match(/class="panel case"/g) || []).length, 4, 'Expected exactly four featured cases');
 assert.match(html, /155,17 GiB/, 'Missing verified incident metric');
 assert.match(html, /actions\/runs\/50999876867/, 'Missing historical Kubernetes integration run');
 assert.match(html, /Estado final 3\/3 réplicas disponibles/, 'Missing Kubernetes validation scope');
-const slugs = ['monitoring-lab', 'ansible-lab', 'terraform-lab', 'windows-it-automation', 'it-systems-lab', 'identity-access-lab', 'windows-enterprise-lab', 'kubernetes-lab', 'linux-security-lab', 'backup-recovery-lab'];
+const slugs = ['monitoring-lab', 'ansible-lab', 'terraform-lab', 'windows-it-automation', 'it-systems-lab', 'identity-access-lab', 'windows-enterprise-lab', 'kubernetes-lab', 'linux-security-lab', 'backup-recovery-lab', 'intune-endpoint-management'];
 const displayed = [...html.matchAll(/data-project="([^"]+)"/g)].map(match => match[1]);
 assert.deepEqual([...displayed].sort(), [...slugs].sort(), 'Each published project must appear exactly once');
 const repoRoot = path.resolve(root, '..');
@@ -92,7 +92,7 @@ assert.match(submit(' HELP ').join('\n'), /whoami/);
 assert.match(submit('whoami').join('\n'), /Jorge Pérez Mateo/);
 assert.match(submit('skills').join('\n'), /Terraform/);
 const results = submit('projects').join('\n');
-for (const title of ['Observabilidad HTTP y Windows', 'Gestión de configuración Linux', 'Infraestructura como código local', 'Windows IT Automation Toolkit', 'Sistemas y diagnóstico de redes', 'Identidades: Active Directory y Azure RBAC', "Infraestructura empresarial Windows", "Kubernetes: despliegue y recuperación", "Auditoría de seguridad Linux", "Copias y recuperación verificada"]) {
+for (const title of ['Observabilidad HTTP y Windows', 'Gestión de configuración Linux', 'Infraestructura como código local', 'Windows IT Automation Toolkit', 'Sistemas y diagnóstico de redes', 'Identidades: Active Directory y Azure RBAC', "Infraestructura empresarial Windows", "Kubernetes: despliegue y recuperación", "Auditoría de seguridad Linux", "Copias y recuperación verificada", "JPM IT Lab: Intune y Entra ID"]) {
   assert.ok(results.includes(title), 'Missing terminal project: ' + title);
 }
 assert.match(submit('contact').join('\n'), /LinkedIn/);
@@ -102,9 +102,9 @@ for (const cmd of ['unknown', 'constructor', '__proto__', '<img src=x onerror=al
 assert.equal(output.scrollTop, output.scrollHeight);
 assert.deepEqual(submit('clear'), []);
 assert.deepEqual(submit('   '), []);
-console.log('Portfolio checks passed: structure, anchors, assets, ten project links, workflow links, safe terminal behavior and unknown commands.');
+console.log('Portfolio checks passed: structure, anchors, assets, eleven project links, workflow links, safe terminal behavior and unknown commands.');
 
-// English entry point: language switch, ten projects, links and scope.
+// English entry point: language switch, eleven projects, links and scope.
 const english = fs.readFileSync(path.join(root, 'en.html'), 'utf8');
 assert.match(english, /<html[^>]+lang="en"/);
 assert.match(html, /href="en.html" lang="en" hreflang="en"/);
@@ -127,3 +127,11 @@ assert.match(english,/2\/2 matching SHA-256 hashes; corruption detected/);
 assert.match(html,/2\/2 hashes idénticos · corrupción detectada/);
 assert.match(english,/Local and CI validation; fictitious data/);
 console.log('English portfolio checks passed.');
+
+// Intune case study: real portal evidence, no claims of independent root-cause verification.
+assert.match(html, /0x80072ee7/);
+assert.match(english, /0x80072ee7/);
+assert.match(html, /11 laboratorios y proyectos públicos/);
+assert.match(english, /11 public projects and labs/);
+assert.ok(fs.existsSync(path.join(repoRoot, 'projects', 'intune-endpoint-management', 'README.en.md')));
+assert.match(english, /README\.en\.md/);
