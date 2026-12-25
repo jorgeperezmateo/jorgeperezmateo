@@ -32,7 +32,7 @@ Actualmente trabajo como **Técnico informático en INELCOM**, en entornos educa
 
 ## 🚀 Proyectos técnicos publicados
 
-[Ver portfolio web](https://jorgeperezmateo.github.io/jorgeperezmateo/) · [English version](https://jorgeperezmateo.github.io/jorgeperezmateo/en.html) · Diez proyectos con código, documentación y verificación reproducible.
+[Ver portfolio web](https://jorgeperezmateo.github.io/jorgeperezmateo/) · [English version](https://jorgeperezmateo.github.io/jorgeperezmateo/en.html) · Once proyectos con documentación, código o procedimientos y evidencias de validación.
 
 | Proyecto | Resultado observado / alcance | Evidencias y validación |
 | --- | --- | --- |
@@ -42,6 +42,7 @@ Actualmente trabajo como **Técnico informático en INELCOM**, en entornos educa
 | [Windows IT Automation Toolkit](projects/windows-it-automation/) | Diagnóstico de solo lectura; cuatro secciones observadas en Windows 11 Pro. Exportación y sobrescritura pendientes de pruebas funcionales | [Validación](projects/windows-it-automation/docs/validation.md) |
 | [Sistemas y redes](projects/it-systems-lab/) | Cuatro escenarios simulados; DNS, ICMP y TCP observados en un equipo propio | [Validación](projects/it-systems-lab/docs/validation.md) |
 | [Identidades: Active Directory y Azure RBAC](projects/identity-access-lab/) | Modelo offline de Azure RBAC y plantilla Bicep sin despliegue; AD DS, usuarios, grupos y GPO probados en el laboratorio Windows integrado | [Validación y fases pendientes](projects/identity-access-lab/validation.md) |
+| [JPM IT Lab: Intune y Entra ID](projects/intune-endpoint-management/) | Piloto Windows 11 en Hyper-V, inscripción MDM manual, cumplimiento, bloqueo de 300 s, PowerToys y recuperación de comunicación tras error 0x80072ee7 | [Caso técnico ES](projects/intune-endpoint-management/README.md) · [EN](projects/intune-endpoint-management/README.en.md) |
 | [Infraestructura empresarial Windows](projects/windows-enterprise-lab/) | Tres VMs Hyper-V aisladas; AD DS/DNS, GPO de 300 s, tres identidades con permisos efectivos, caída y recuperación de SMB y dos archivos restaurados con hashes coincidentes. Validación real 23/12/2026. | [Validación y límites](projects/windows-enterprise-lab/validation.md) |
 | [Kubernetes: despliegue y recuperación](projects/kubernetes-lab/) | Manifiestos restringidos, escalado 2→3, reposición, rollout y rollback verificados en un clúster kind temporal en CI y en el equipo personal, con 3/3 réplicas finales. | [Validación local](projects/kubernetes-lab/README.md#validación-local-22122026) · [CI](https://github.com/jorgeperezmateo/jorgeperezmateo/actions/workflows/web-quality.yml) |
 | [Auditoría de seguridad Linux](projects/linux-security-lab/) | Auditoría de solo lectura de permisos y configuración SSH; informa límites y ambigüedades. Pruebas con fixtures sintéticos. | [CI](https://github.com/jorgeperezmateo/jorgeperezmateo/actions/workflows/web-quality.yml) |
