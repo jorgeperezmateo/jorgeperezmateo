@@ -17,7 +17,7 @@ IT systems technician with professional experience in Windows/Linux support, net
 
 | Project | Scope |
 | --- | --- |
-| [Azure SysAdmin with Terraform](projects/azure-sysadmin-lab/README.en.md) | Operator-reported Azure deployment, Ubuntu, NSG/SSH, UFW and troubleshooting; storage reconciliation pending |
+| [Azure SysAdmin with Terraform](projects/azure-sysadmin-lab/README.en.md) | Azure Ubuntu 22.04, no-drift Terraform plan, SSH/UFW/fail2ban, 11 state resources destroyed (operator-reported); source included |
 | [Local Terraform](projects/terraform-lab/) | Local infrastructure as code; Compose manages containers |
 | [Windows IT Automation Toolkit](projects/windows-it-automation/) | Read-only diagnostics; functional export tests pending |
 | [Systems and networks](projects/it-systems-lab/) | Simulated scenarios and personal-machine checks |

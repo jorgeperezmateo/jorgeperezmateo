@@ -146,5 +146,19 @@ for (const slug of featuredProjects) assert.ok(fs.existsSync(path.join(repoRoot,
 // Azure case is distinct from offline identity and local Terraform labs.
 assert.match(html, /Azure SysAdmin con Terraform/);
 assert.match(english, /Azure SysAdmin with Terraform/);
-assert.ok(results.includes('Azure SysAdmin con Terraform — despliegue comunicado; UFW y reconciliación IaC pendiente'));
+assert.ok(results.includes('Azure SysAdmin con Terraform — plan sin drift y 11 recursos destruidos comunicados'));
 assert.ok(fs.existsSync(path.join(repoRoot, 'projects', 'azure-sysadmin-lab', 'README.en.md')));
+
+// Azure case: static publication checks, not a Terraform/provider validation.
+const azureDir = path.join(repoRoot, 'projects', 'azure-sysadmin-lab');
+const azureNames = fs.readdirSync(azureDir);
+for (const name of ['main.tf', 'variables.tf', 'outputs.tf', '.terraform.lock.hcl', '.gitignore', 'terraform.tfvars.example']) {
+  assert.ok(azureNames.includes(name), 'Missing Azure source: ' + name);
+}
+assert.ok(!azureNames.some(name => /^(?:\.terraform|terraform\.tfstate(?:\..*)?|terraform\.tfvars|tfplan)$|\.(?:pem|key|pub|tfplan)$/i.test(name)), 'Local Terraform artifacts must not be published');
+const azureSource = fs.readFileSync(path.join(azureDir, 'main.tf'), 'utf8');
+assert.equal((azureSource.match(/^resource\s+"/gm) || []).length, 11);
+assert.match(azureSource, /public_ip_address_id\s*=\s*azurerm_public_ip\.vm_pip\.id/);
+assert.match(azureSource, /vm_agent_platform_updates_enabled\s*=\s*true/);
+assert.match(azureSource, /source_address_prefix\s*=\s*var\.allowed_ssh_ip/);
+assert.match(fs.readFileSync(path.join(azureDir, 'terraform.tfvars.example'), 'utf8'), /<TU_IP_PUBLICA>\/32/);

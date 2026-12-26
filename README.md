@@ -49,7 +49,7 @@ Actualmente trabajo como **Técnico informático en INELCOM**, en entornos educa
 
 | Proyecto | Resultado observado / alcance | Evidencias y validación |
 | --- | --- | --- |
-| [Azure SysAdmin con Terraform](projects/azure-sysadmin-lab/) | Laboratorio Azure desplegado según registro del operador: Ubuntu, NSG, SSH, incidencias de proveedor/CLI y UFW. Storage fuera del estado; reconciliación pendiente. | [Caso técnico ES](projects/azure-sysadmin-lab/README.md) · [EN](projects/azure-sysadmin-lab/README.en.md) |
+| [Azure SysAdmin con Terraform](projects/azure-sysadmin-lab/) | Ubuntu 22.04 en Azure, Terraform reconciliado sin drift, NSG, UFW, SSH y fail2ban; destrucción de 11 recursos comunicada. Código publicado. | [Caso técnico ES](projects/azure-sysadmin-lab/README.md) · [EN](projects/azure-sysadmin-lab/README.en.md) |
 | [Terraform e IaC local](projects/terraform-lab/) | Plan, reparación y escalado de dos a tres nodos; Terraform gestiona archivos, Docker Compose los contenedores | [Resultados](projects/terraform-lab/README.md#resultados-de-validación-21122026) · [CI](https://github.com/jorgeperezmateo/jorgeperezmateo/actions/workflows/terraform-lab.yml) |
 | [Windows IT Automation Toolkit](projects/windows-it-automation/) | Diagnóstico de solo lectura; cuatro secciones observadas en Windows 11 Pro. Exportación y sobrescritura pendientes de pruebas funcionales | [Validación](projects/windows-it-automation/docs/validation.md) |
 | [Sistemas y redes](projects/it-systems-lab/) | Cuatro escenarios simulados; DNS, ICMP y TCP observados en un equipo propio | [Validación](projects/it-systems-lab/docs/validation.md) |
