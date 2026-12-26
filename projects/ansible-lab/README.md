@@ -1,5 +1,20 @@
 # Laboratorio Linux: gestión de configuración con Ansible
 
+[English version](README.en.md)
+
+## Ficha técnica para administración de sistemas
+
+**Objetivo.** Gestionar de forma consistente dos nodos Linux mediante Ansible y comprobar la recuperación tras una desviación.
+
+**Arquitectura e implementación.** Controlador y dos contenedores Linux, inventario SSH, rol reutilizable y plantilla Jinja2, red interna y verificación estricta de claves de host.
+
+**Diagnóstico.** Un fallo de inicialización por CRLF se resolvió acotando las reglas LF al proyecto y normalizando texto al construir; CI incorpora regresión CRLF. También se induce y corrige una desviación de configuración.
+
+**Validación.** Dos nodos con HTTP 200, detección de deriva sin escritura y última ejecución `changed=0`. [Resultados](#estado-de-validación).
+
+**Seguridad, reproducción y límites.** Identidades de laboratorio separadas, sin puertos publicados, sin socket Docker montado. Los comandos de Compose están más abajo. No cubre systemd, hardening integral ni servidores de producción.
+
+
 **Objetivo:** desplegar configuración de forma consistente en dos nodos Linux por SSH, demostrar idempotencia y corregir una desviación de configuración. No se administra el host Windows ni se necesita una VM adicional.
 
 ## Arquitectura

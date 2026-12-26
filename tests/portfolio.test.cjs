@@ -135,3 +135,10 @@ assert.match(html, /11 laboratorios y proyectos públicos/);
 assert.match(english, /11 public projects and labs/);
 assert.ok(fs.existsSync(path.join(repoRoot, 'projects', 'intune-endpoint-management', 'README.en.md')));
 assert.match(english, /README\.en\.md/);
+
+// Recruiter-facing order: the four anchor projects come first on both pages.
+const featuredProjects = ['windows-enterprise-lab', 'intune-endpoint-management', 'ansible-lab', 'monitoring-lab'];
+for (const page of [html, english]) {
+  assert.deepEqual([...page.matchAll(/data-project="([^"]+)"/g)].slice(0,4).map(m=>m[1]), featuredProjects);
+}
+for (const slug of featuredProjects) assert.ok(fs.existsSync(path.join(repoRoot, 'projects', slug, 'README.en.md')), 'Missing English case study: ' + slug);
