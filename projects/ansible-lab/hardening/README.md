@@ -18,13 +18,13 @@ El rol no prueba automáticamente el acceso desde una nueva sesión, no elimina 
 
 ## Uso en una VM desechable
 
-Desde un controlador Linux/WSL con Python compatible con Ansible Core 2.20.10, ejecutar dentro de `projects/ansible-lab/hardening`. Instalar Ansible y la colección con versiones explícitas:
+Desde un controlador Linux/WSL con Python compatible con Ansible Core 2.20.10, ejecutar dentro de `projects/ansible-lab/hardening`. Instalar Ansible y ambas colecciones fijadas a commits oficiales de las versiones 14.1.0 y 1.1.5. La API de Galaxy devolvió HTTP 503 en CI; se especifica también la dependencia transitiva y se omite la resolución automática de dependencias.
 
 ```bash
 python3 -m venv .venv-hardening
 source .venv-hardening/bin/activate
 pip install ansible-core==2.20.10
-ansible-galaxy collection install -r requirements.yml
+ansible-galaxy collection install --no-deps -r requirements.yml
 cp inventory.example.ini inventory.local.ini
 ansible-playbook -i inventory.local.ini site.yml --syntax-check
 ```

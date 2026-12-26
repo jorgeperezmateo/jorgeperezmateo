@@ -1,4 +1,10 @@
 ---
+# Upstream release commits: library 1.1.5 and community.general 14.1.0.
+# Both dependencies are explicit, so installation does not need Galaxy resolution.
 collections:
-  - name: community.general
-    version: "14.1.0"
+  - name: https://github.com/ansible-collections/community.library_inventory_filtering.git
+    type: git
+    version: 5f70dd8678885157cb186e8b64382a30cab3e12f
+  - name: https://github.com/ansible-collections/community.general.git
+    type: git
+    version: cc761228a823927e5e9e85a6d8b0683aa0269ddd
