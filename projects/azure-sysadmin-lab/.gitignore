@@ -1,0 +1,28 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Claves y certificados locales
+*.pem
+*.key
+*.pub
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Saved plans (may contain sensitive values)
+tfplan
+*.tfplan
+*.plan

@@ -8,34 +8,34 @@
 
 Laboratorio personal desplegado en Microsoft Azure (`belgiumcentral`) para practicar administración Linux, segmentación de red, control de acceso SSH, resolución de incidencias de Terraform y Azure CLI, y endurecimiento inicial del sistema operativo.
 
-**Estado documentado:** red y VM Ubuntu aprovisionadas; acceso SSH habilitado mediante IP pública estándar y restricción de origen; firewall local configurado. El almacenamiento existe en Azure pero está temporalmente desacoplado del estado de Terraform. El despliegue no se presenta como completamente reproducible ni como una infraestructura de producción.
+**Estado final comunicado:** laboratorio desplegado, reconciliado sin drift, endurecido manualmente y eliminado. Se documentan 11 recursos del estado destruidos (10 recursos Azure y un `random_string` auxiliar). Se publica el código Terraform reconciliado, no el estado ni los secretos. No es un entorno de producción.
 
 ## Arquitectura desplegada
 
 | Capa | Recurso | Configuración observada o comunicada |
 | --- | --- | --- |
 | Organización | Grupo de recursos `<RESOURCE_GROUP>` | Región `belgiumcentral` |
-| Red virtual | `vnet-sysadmin-lab` | Subredes `snet-mgmt` y `snet-app` |
-| Perímetro | NSG | Regla SSH 22/tcp restringida a la IP de origen autorizada `<TU_IP_PUBLICA>` |
+| Red virtual | `vnet-sysadmin-lab` | VNet `10.10.0.0/16`; `snet-app` (`10.10.1.0/24`) y `snet-mgmt` (`10.10.2.0/24`) |
+| Perímetro | NSG | Asociado a `snet-app`: SSH 22/tcp solo desde `<TU_IP_PUBLICA>/32`, seguido de `Deny-All-Inbound` |
 | Interfaz | `nic-vm-linux-01` | IP privada `<IP_PRIVADA_VM>`; configuración IP `internal` |
 | Acceso externo | `pip-vm-linux-lab-01` | IP pública estándar asociada posteriormente a la NIC; valor omitido |
-| Cómputo | `vm-linux-lab-01` | Ubuntu, usuario `sysadmin` con pertenencia a `sudo` |
-| Almacenamiento | `<STORAGE_ACCOUNT>` | Cuenta aprovisionada en Azure; temporalmente fuera del estado Terraform |
+| Cómputo | `vm-linux-lab-01` | Ubuntu 22.04 LTS Gen2, `Standard_B2als_v2`, usuario `sysadmin` con pertenencia a `sudo` |
+| Almacenamiento | `<STORAGE_ACCOUNT>` | Standard LRS, TLS 1.2; incluida en el estado final |
 
-Los identificadores específicos del grupo y de la cuenta de almacenamiento, así como las direcciones IP, se han sustituido por placeholders. Se conservan los nombres lógicos necesarios para explicar el flujo. No se incluyen IDs de suscripción, credenciales ni estado de Terraform.
+Los identificadores específicos del grupo y de la cuenta de almacenamiento, así como las direcciones IP individuales, se han sustituido por placeholders. Se conservan los nombres lógicos necesarios para explicar el flujo. No se incluyen IDs de suscripción, credenciales ni estado de Terraform.
 
 ## Incidencias reales (post-mortem)
 
 | Incidencia | Síntoma | Causa o condición observada | Resolución / alcance |
 | --- | --- | --- | --- |
-| Storage: timeout y 404 | `terraform plan` / `import` fallaban con `404 ResourceNotFound` al consultar propiedades de sitio web estático, aunque la cuenta figuraba en `Succeeded`. | Bloqueo durante la lectura de propiedades por el proveedor; causa raíz del 404 no confirmada. | Uso puntual de `-target` para aislar recursos de cómputo y red. Storage desacoplado del flujo crítico; reconciliación pendiente. |
+| Storage: timeout y 404 | `terraform plan` / `import` fallaban con `404 ResourceNotFound` al consultar propiedades de sitio web estático, aunque la cuenta figuraba en `Succeeded`. | Bloqueo durante la lectura de propiedades por el proveedor; causa raíz del 404 no confirmada. | Uso puntual de `-target` para aislar recursos de cómputo y red. Storage desacoplado temporalmente del flujo crítico; incluido en el estado final comunicado. |
 | NIC sin IP pública | La VM solo tenía IP privada; SSH directo desde el puesto de trabajo no era posible. | Ausencia de IP pública asociada a la configuración IP de la NIC. | Aprovisionamiento de IP pública estándar y asociación a `internal` de `nic-vm-linux-01`. |
 | Azure CLI: ResourceNotFound y parseo | Fallos en subcomandos de asociación y al pasar referencias JSON desde PowerShell. | Discrepancias de nombres/rutas y problemas de parseo de las referencias. | Inventario contrastado mediante `az network nic list` y actualización directa de la configuración IP. |
-| Entornos residuales | Necesidad de confirmar el inventario de grupos activos tras las pruebas. | Existían entornos previos que podían dejar recursos residuales. | Verificación de grupos activos: solo constaban el laboratorio vigente y `NetworkWatcherRG`. No se documenta una nueva eliminación. |
+| Entornos residuales | Necesidad de confirmar el inventario de grupos activos tras las pruebas. | Existían entornos previos que podían dejar recursos residuales. | Verificación de grupos activos: solo constaban el laboratorio vigente y `NetworkWatcherRG`. El cierre posterior está documentado más abajo. |
 
 ### Lección operativa
 
-El uso de `-target` fue una medida diagnóstica puntual, no el flujo normal de despliegue. Los cambios manuales de emergencia deben reconciliarse con la configuración `.tf` y el `tfstate` antes de considerar estable el ciclo de IaC. La resolución del bloqueo de Storage y la convergencia completa siguen pendientes.
+El uso de `-target` fue una medida diagnóstica puntual, no el flujo normal de despliegue. Los cambios manuales de emergencia deben reconciliarse con la configuración `.tf` y el `tfstate` antes de considerar estable el ciclo de IaC. La convergencia final se comunicó como correcta; no se ha atribuido una causa raíz definitiva al error 404.
 
 ## Validación y hardening inicial
 
@@ -53,24 +53,55 @@ Las siguientes comprobaciones proceden del registro de ejecución facilitado por
 
 El NSG limita el origen del tráfico SSH en Azure. UFW aporta una segunda capa local con el perfil OpenSSH; no se ha documentado una restricción local adicional por IP. No se afirma que se haya verificado conectividad desde un origen no autorizado ni que se haya completado una auditoría de seguridad.
 
+## Reconciliación Terraform y cierre
+
+- Proveedores: `azurerm ~> 3.100` y `random ~> 3.6`; versiones bloqueadas en `.terraform.lock.hcl`.
+- Incorporación de `azurerm_public_ip.vm_pip` a `main.tf`, asociación a la NIC e importación al estado.
+- Ajuste de `vm_agent_platform_updates_enabled = true` en la VM.
+- Resultado de `terraform plan` antes de destruir:
+
+```text
+No changes. Your infrastructure matches the configuration.
+```
+
+| Comprobación de cierre | Resultado comunicado |
+| --- | --- |
+| `terraform destroy` | 11 recursos destruidos |
+| `az group exists --name <resource-group>` | `false` |
+| `terraform state list` | Vacío |
+
+La revisión del código confirma los 11 bloques de recursos, incluyendo el generador de sufijo; las salidas de ejecución han sido comunicadas y no se han vuelto a ejecutar desde el repositorio.
+
+## Hardening SSH y fail2ban
+
+Configuración manual aplicada en el host, según el registro:
+
+```text
+# /etc/ssh/sshd_config.d/99-hardening.conf
+PermitRootLogin no
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+MaxAuthTries 3
+ClientAliveInterval 300
+ClientAliveCountMax 2
+```
+
+- `sudo sshd -t`: sin errores; servicio `ssh` activo.
+- UFW activo: entrada denegada por defecto, salida permitida, perfil OpenSSH habilitado.
+- fail2ban activo (`active (running)`); `/etc/fail2ban/jail.local` con `backend = systemd`, `bantime = 1h`, `findtime = 10m`, `maxretry = 3`; jail `sshd` leyendo `_SYSTEMD_UNIT=sshd.service + _COMM=sshd`.
+
+La validación de sintaxis no demuestra por sí sola el valor efectivo de cada directiva (orden de inclusión de drop-ins) ni el bloqueo real de intentos fallidos. Quedan pendientes comprobar `sshd -T`, acceso con clave desde una segunda sesión y un ensayo controlado de fail2ban en un entorno desechable.
+
 ## Cómo reproducir / Próximos pasos
 
-### Reproducción del escenario
+Los archivos [main.tf](main.tf), [variables.tf](variables.tf), [outputs.tf](outputs.tf) y el lock de proveedores proceden de la configuración local reconciliada. Las descripciones de variables se han normalizado a UTF-8. No se publica el estado, el plan guardado, las variables reales ni las claves.
 
-1. Preparar un entorno propio autorizado en Azure for Students en `belgiumcentral`, con Terraform y Azure CLI.
-2. Recuperar la configuración Terraform original, revisar el grupo de recursos y las subredes de gestión y aplicación, y definir la IP de origen autorizada.
-3. Revisar `terraform plan` antes de operar. Si reaparece el fallo de Storage, aislar y documentar el diagnóstico; no asumir que `-target` resuelve la causa.
-4. Confirmar inventario de la NIC con `az network nic list`, asociación de la IP pública y configuración de la regla SSH.
-5. En la VM, repetir las comprobaciones de actualización, puertos, recursos y UFW de la sección anterior.
-6. Reconciliar los cambios manuales de Azure con la configuración y el estado de Terraform.
+1. Preparar Terraform >= 1.5, Azure CLI, una suscripción autorizada y una clave SSH propia.
+2. Copiar `terraform.tfvars.example` a `terraform.tfvars` localmente y sustituir todos los valores de ejemplo; confirmar región y disponibilidad de tamaño de VM. No permitir SSH desde cualquier origen.
+3. Ejecutar `terraform init`, `terraform validate` y `terraform plan`. Revisar el plan y los costes; solo entonces `terraform apply` si se desea crear el laboratorio.
+4. Validar conectividad y aplicar hardening de manera controlada, conservando una sesión SSH con clave y acceso de recuperación. No automatizar el cierre de SSH sin validar la configuración efectiva.
+5. Al terminar, revisar el alcance de `terraform destroy` y eliminar únicamente el laboratorio; verificar grupo y estado.
 
-El código `.tf`, los parámetros y el estado del despliegue original no se han proporcionado para publicación; este README es un informe técnico del caso, no un runbook ejecutable completo.
+Siguiente iteración: automatizar SSH, UFW y fail2ban en el [laboratorio Ansible](../ansible-lab/), validar idempotencia y acceso efectivo en Ubuntu 22.04, y preparar monitorización. La automatización aún no forma parte del código publicado de este caso.
 
-### Siguiente iteración
-
-- Investigar el fallo de lectura de Storage y reincorporar de forma controlada los recursos al estado de Terraform.
-- Automatizar endurecimiento SSH: `PermitRootLogin no`, `PasswordAuthentication no` y `fail2ban`; cambios todavía pendientes.
-- Automatizar el despliegue de monitorización con Ansible.
-- Documentar evidencias de las pruebas, sin incluir identificadores o secretos.
-
-> **Costes y limpieza (Azure for Students):** supervisar el consumo y revisar los recursos al terminar. `terraform destroy` elimina los recursos gestionados por ese estado, pero puede dejar recursos desacoplados o creados manualmente. Como alternativa, `az group delete` elimina todo el grupo indicado y sus recursos; verificar que se trata exclusivamente del laboratorio y que no contiene recursos que deban conservarse antes de ejecutarlo. Comprobar el inventario final y los posibles costes residuales. No se afirma que la limpieza final se haya ejecutado.
+> **Costes (Azure for Students):** cada nuevo despliegue puede consumir crédito. Revisar el inventario tras `terraform destroy`; recursos creados manualmente o fuera del estado podrían persistir. `az group delete` elimina todos los recursos del grupo indicado: comprobar su alcance y dependencias antes de utilizarlo. El cierre anterior fue verificado por el operador; no se ha recreado la infraestructura para esta actualización.
