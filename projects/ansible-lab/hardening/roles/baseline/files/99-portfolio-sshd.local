@@ -1,0 +1,7 @@
+# Managed by Ansible
+[sshd]
+enabled = true
+backend = systemd
+bantime = 1h
+findtime = 10m
+maxretry = 3

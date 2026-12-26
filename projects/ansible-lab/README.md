@@ -92,3 +92,7 @@ El primer arranque en Windows falló: el servicio inicializador terminó con có
 Se observó un aviso no bloqueante de deprecación de DSA emitido por la dependencia Cryptography; las identidades de este laboratorio usan Ed25519. No se ha eliminado el aviso ni se certifica producción, hardening integral, servidores físicos o VM completas. La deriva fue inducida por la prueba y su corrección se ejecutó bajo demanda, no mediante un agente residente.
 
 Los resultados se han anonimizado: no se incluyen capturas originales, rutas personales, claves, inventarios reales, credenciales ni datos de empresas. La gestión de servidores reales exige controles adicionales y autorización independiente.
+
+## Extensión opcional: hardening de VM con systemd
+
+[Rol de hardening Ubuntu 22.04](hardening/README.md): SSH, UFW y fail2ban, independiente del entorno Compose. Con confirmaciones explícitas y validaciones de configuración. Implementación y controles de CI; pruebas funcionales e idempotencia en VM real pendientes. Los resultados históricos de los dos contenedores no validan este nuevo rol.

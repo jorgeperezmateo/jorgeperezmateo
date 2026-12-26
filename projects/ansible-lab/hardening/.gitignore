@@ -1,0 +1,6 @@
+inventory.local.ini
+*.retry
+*.pem
+*.key
+*.pub
+.venv-hardening/

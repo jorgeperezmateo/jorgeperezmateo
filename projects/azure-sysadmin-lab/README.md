@@ -102,6 +102,6 @@ Los archivos [main.tf](main.tf), [variables.tf](variables.tf), [outputs.tf](outp
 4. Validar conectividad y aplicar hardening de manera controlada, conservando una sesión SSH con clave y acceso de recuperación. No automatizar el cierre de SSH sin validar la configuración efectiva.
 5. Al terminar, revisar el alcance de `terraform destroy` y eliminar únicamente el laboratorio; verificar grupo y estado.
 
-Siguiente iteración: automatizar SSH, UFW y fail2ban en el [laboratorio Ansible](../ansible-lab/), validar idempotencia y acceso efectivo en Ubuntu 22.04, y preparar monitorización. La automatización aún no forma parte del código publicado de este caso.
+Siguiente iteración: validar el [rol Ansible de SSH, UFW y fail2ban](../ansible-lab/hardening/README.md) en una VM Ubuntu 22.04, incluida idempotencia y acceso efectivo; preparar monitorización. El rol está implementado de manera separada, pendiente de pruebas funcionales en VM.
 
 > **Costes (Azure for Students):** cada nuevo despliegue puede consumir crédito. Revisar el inventario tras `terraform destroy`; recursos creados manualmente o fuera del estado podrían persistir. `az group delete` elimina todos los recursos del grupo indicado: comprobar su alcance y dependencias antes de utilizarlo. El cierre anterior fue verificado por el operador; no se ha recreado la infraestructura para esta actualización.
