@@ -45,6 +45,6 @@ Code review confirms 11 resource blocks. Runtime results are operator-reported; 
 
 ## Reproduction and next steps
 
-Use the [reconciled Terraform configuration](main.tf), [example variables](terraform.tfvars.example), and [Spanish reproduction guide](README.md). Original state, saved plans, actual variables and keys are excluded. Review the plan and costs before deploying on an authorized subscription. Next: automate SSH, UFW and fail2ban in the [Ansible lab](../ansible-lab/), then verify idempotence and access.
+Use the [reconciled Terraform configuration](main.tf), [example variables](terraform.tfvars.example), and [Spanish reproduction guide](README.md). Original state, saved plans, actual variables and keys are excluded. Review the plan and costs before deploying on an authorized subscription. Next: validate the separate [SSH, UFW and fail2ban Ansible role](../ansible-lab/hardening/README.en.md) on an Ubuntu VM, including idempotence and access. Functional VM testing is pending.
 
 > **Azure for Students costs:** new deployments may consume credit. `terraform destroy` covers resources in state; `az group delete` deletes the entire specified group. Verify scope, dependencies and final inventory. Previous teardown was reported complete; no new cloud actions were performed for this update.

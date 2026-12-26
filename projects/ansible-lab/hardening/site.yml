@@ -1,0 +1,24 @@
+---
+- name: Apply baseline hardening to explicitly authorized Ubuntu 22.04 lab VMs
+  hosts: hardening
+  gather_facts: false
+  become: true
+  serial: 1
+  any_errors_fatal: true
+  pre_tasks:
+    - name: Refuse implicit or unsafe hardening runs
+      ansible.builtin.assert:
+        that:
+          - hardening_confirm | default(false) | bool
+          - hardening_key_access_confirmed | default(false) | bool
+          - hardening_recovery_confirmed | default(false) | bool
+          - not ansible_check_mode
+          - (ansible_connection | default('ssh')) == 'ssh'
+          - (ansible_user | default('')) not in ['', 'root']
+          - (ansible_port | default(22) | int) == 22
+          - (ansible_host | default(inventory_hostname)) not in ['localhost', '127.0.0.1', '::1']
+        fail_msg: Hardening requires explicit opt-in, verified SSH key access, recovery access, a remote non-root user and TCP 22; check mode is not supported.
+    - name: Gather remote facts only after opt-in
+      ansible.builtin.setup:
+  roles:
+    - baseline

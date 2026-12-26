@@ -1,0 +1,238 @@
+---
+- name: Require Ubuntu 22.04 with systemd outside containers
+  ansible.builtin.assert:
+    that:
+      - ansible_facts.distribution == 'Ubuntu'
+      - ansible_facts.distribution_version == '22.04'
+      - ansible_facts.service_mgr == 'systemd'
+      - (ansible_facts.virtualization_type | default('')) not in ['docker', 'container', 'containerd', 'lxc', 'podman']
+      - ansible_facts.virtualization_role == 'guest'
+    fail_msg: This role is intentionally restricted to disposable Ubuntu 22.04 systemd guests.
+
+- name: Install baseline packages
+  ansible.builtin.apt:
+    name:
+      - ufw
+      - fail2ban
+      - python3-systemd
+    state: present
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Validate existing SSH configuration
+  ansible.builtin.command: /usr/sbin/sshd -t
+  changed_when: false
+
+- name: Read current effective SSH configuration
+  ansible.builtin.command: /usr/sbin/sshd -T
+  register: hardening_ssh_before
+  changed_when: false
+
+- name: Require public-key access and expected SSH port
+  ansible.builtin.assert:
+    that:
+      - "'port 22' in hardening_ssh_before.stdout_lines"
+      - "'pubkeyauthentication yes' in hardening_ssh_before.stdout_lines"
+    fail_msg: Existing sshd configuration does not permit the expected key/port setup.
+
+- name: Inspect managed SSH drop-in
+  ansible.builtin.stat:
+    path: /etc/ssh/sshd_config.d/00-portfolio-hardening.conf
+  register: hardening_ssh_stat
+
+- name: Save existing managed SSH drop-in for rollback
+  ansible.builtin.slurp:
+    src: /etc/ssh/sshd_config.d/00-portfolio-hardening.conf
+  when: hardening_ssh_stat.stat.exists
+  register: hardening_ssh_saved
+  no_log: true
+
+- name: Apply and verify SSH hardening before reloading
+  block:
+    - name: Install SSH drop-in
+      ansible.builtin.copy:
+        src: 00-portfolio-hardening.conf
+        dest: /etc/ssh/sshd_config.d/00-portfolio-hardening.conf
+        owner: root
+        group: root
+        mode: '0644'
+      register: hardening_ssh_copy
+
+    - name: Validate complete SSH configuration
+      ansible.builtin.command: /usr/sbin/sshd -t
+      changed_when: false
+
+    - name: Read effective SSH settings
+      ansible.builtin.command: /usr/sbin/sshd -T
+      register: hardening_ssh_effective
+      changed_when: false
+
+    - name: Verify global effective SSH policy
+      ansible.builtin.assert:
+        that:
+          - "'permitrootlogin no' in hardening_ssh_effective.stdout_lines"
+          - "'passwordauthentication no' in hardening_ssh_effective.stdout_lines"
+          - "'kbdinteractiveauthentication no' in hardening_ssh_effective.stdout_lines"
+          - "'maxauthtries 3' in hardening_ssh_effective.stdout_lines"
+          - "'clientaliveinterval 300' in hardening_ssh_effective.stdout_lines"
+          - "'clientalivecountmax 2' in hardening_ssh_effective.stdout_lines"
+          - "'port 22' in hardening_ssh_effective.stdout_lines"
+          - "'pubkeyauthentication yes' in hardening_ssh_effective.stdout_lines"
+        fail_msg: SSH effective values differ from the requested baseline; check earlier includes and Match blocks.
+
+    - name: Reload SSH only after a validated change
+      ansible.builtin.systemd_service:
+        name: ssh
+        state: reloaded
+      when: hardening_ssh_copy.changed
+
+  rescue:
+    - name: Restore prior managed SSH file
+      ansible.builtin.copy:
+        content: "{{ hardening_ssh_saved.content | b64decode }}"
+        dest: /etc/ssh/sshd_config.d/00-portfolio-hardening.conf
+        owner: "{{ hardening_ssh_stat.stat.pw_name }}"
+        group: "{{ hardening_ssh_stat.stat.gr_name }}"
+        mode: "{{ hardening_ssh_stat.stat.mode }}"
+      when: hardening_ssh_stat.stat.exists
+      no_log: true
+
+    - name: Remove newly added SSH drop-in if no prior file existed
+      ansible.builtin.file:
+        path: /etc/ssh/sshd_config.d/00-portfolio-hardening.conf
+        state: absent
+      when: not hardening_ssh_stat.stat.exists
+
+    - name: Check restored configuration
+      ansible.builtin.command: /usr/sbin/sshd -t
+      changed_when: false
+
+    - name: Reload restored SSH configuration
+      ansible.builtin.systemd_service:
+        name: ssh
+        state: reloaded
+
+    - name: Stop after rollback
+      ansible.builtin.fail:
+        msg: SSH configuration validation or reload failed. Managed file was restored; inspect host from recovery console.
+
+- name: Allow OpenSSH before enforcing firewall defaults
+  community.general.ufw:
+    rule: allow
+    name: OpenSSH
+
+- name: Set incoming firewall policy
+  community.general.ufw:
+    direction: incoming
+    policy: deny
+
+- name: Set outgoing firewall policy
+  community.general.ufw:
+    direction: outgoing
+    policy: allow
+
+- name: Enable UFW without resetting unrelated rules
+  community.general.ufw:
+    state: enabled
+
+- name: Read firewall configuration
+  ansible.builtin.command: /usr/sbin/ufw status verbose
+  environment:
+    LC_ALL: C
+  changed_when: false
+  register: hardening_ufw_status
+
+- name: Verify firewall baseline
+  ansible.builtin.assert:
+    that:
+      - "'Status: active' in hardening_ufw_status.stdout"
+      - "'deny (incoming), allow (outgoing)' in hardening_ufw_status.stdout"
+      - "'OpenSSH' in hardening_ufw_status.stdout"
+
+- name: Inspect managed fail2ban jail
+  ansible.builtin.stat:
+    path: /etc/fail2ban/jail.d/99-portfolio-sshd.local
+  register: hardening_f2b_stat
+
+- name: Save existing managed jail for rollback
+  ansible.builtin.slurp:
+    src: /etc/fail2ban/jail.d/99-portfolio-sshd.local
+  register: hardening_f2b_saved
+  when: hardening_f2b_stat.stat.exists
+  no_log: true
+
+- name: Apply and validate fail2ban configuration
+  block:
+    - name: Install managed SSH jail
+      ansible.builtin.copy:
+        src: 99-portfolio-sshd.local
+        dest: /etc/fail2ban/jail.d/99-portfolio-sshd.local
+        owner: root
+        group: root
+        mode: '0644'
+      register: hardening_f2b_copy
+
+    - name: Test full fail2ban configuration
+      ansible.builtin.command: /usr/bin/fail2ban-client -t
+      changed_when: false
+
+    - name: Ensure fail2ban is active and enabled
+      ansible.builtin.systemd_service:
+        name: fail2ban
+        enabled: true
+        state: started
+
+    - name: Restart fail2ban only if managed jail changed
+      ansible.builtin.systemd_service:
+        name: fail2ban
+        state: restarted
+      when: hardening_f2b_copy.changed
+
+    - name: Verify SSH jail is loaded
+      ansible.builtin.command: /usr/bin/fail2ban-client status sshd
+      changed_when: false
+
+    - name: Verify effective fail2ban jail thresholds
+      ansible.builtin.command:
+        argv:
+          - /usr/bin/fail2ban-client
+          - get
+          - sshd
+          - "{{ item.key }}"
+      loop:
+        - { key: bantime, expected: '3600' }
+        - { key: findtime, expected: '600' }
+        - { key: maxretry, expected: '3' }
+      register: hardening_f2b_value
+      changed_when: false
+      failed_when: hardening_f2b_value.rc != 0 or (hardening_f2b_value.stdout | trim) != item.expected
+
+  rescue:
+    - name: Restore prior fail2ban jail
+      ansible.builtin.copy:
+        content: "{{ hardening_f2b_saved.content | b64decode }}"
+        dest: /etc/fail2ban/jail.d/99-portfolio-sshd.local
+        owner: "{{ hardening_f2b_stat.stat.pw_name }}"
+        group: "{{ hardening_f2b_stat.stat.gr_name }}"
+        mode: "{{ hardening_f2b_stat.stat.mode }}"
+      when: hardening_f2b_stat.stat.exists
+      no_log: true
+
+    - name: Remove newly added jail if no prior file existed
+      ansible.builtin.file:
+        path: /etc/fail2ban/jail.d/99-portfolio-sshd.local
+        state: absent
+      when: not hardening_f2b_stat.stat.exists
+
+    - name: Check restored jail configuration
+      ansible.builtin.command: /usr/bin/fail2ban-client -t
+      changed_when: false
+
+    - name: Reload previous fail2ban configuration
+      ansible.builtin.systemd_service:
+        name: fail2ban
+        state: restarted
+
+    - name: Stop after fail2ban rollback
+      ansible.builtin.fail:
+        msg: Fail2ban configuration failed validation. Managed jail restored; inspect the host.

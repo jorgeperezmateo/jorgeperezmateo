@@ -38,3 +38,30 @@ jobs:
           docker compose --profile tools build
           docker compose up -d web1 web2
           docker compose run --rm controller sh tests/smoke.sh
+
+  hardening-static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: projects/ansible-lab/hardening
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate playbook syntax and opt-in refusal (no remote host)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/ansible-hardening"
+          source "$RUNNER_TEMP/ansible-hardening/bin/activate"
+          pip install ansible-core==2.20.10
+          ansible-galaxy collection install -r requirements.yml
+          ansible-playbook -i inventory.example.ini site.yml --syntax-check
+          printf '[hardening]\nlocalhost ansible_connection=local\n' > "$RUNNER_TEMP/hardening-refusal.ini"
+          if ansible-playbook -i "$RUNNER_TEMP/hardening-refusal.ini" site.yml > "$RUNNER_TEMP/hardening-refusal.log" 2>&1; then
+            echo "ERROR: hardening executed without opt-in"
+            exit 1
+          fi
+          grep -q 'Hardening requires explicit opt-in' "$RUNNER_TEMP/hardening-refusal.log"
+          echo "PASS: refused execution before remote facts or changes"

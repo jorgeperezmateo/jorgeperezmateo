@@ -16,3 +16,7 @@ Local and CI validation on 21 December 2026: both nodes returned HTTP 200, drift
 
 ## Reproduction, security and limitations
 Use Docker with Linux containers and Compose; follow the [commands and shutdown procedure](README.md#requisitos-y-ejecución). This container lab does not model complete virtual machines, systemd or comprehensive production hardening. Drift correction is executed on demand, not by a resident agent.
+
+## Optional systemd VM hardening extension
+
+[Ubuntu 22.04 hardening role](hardening/README.en.md): SSH, UFW and fail2ban, separate from Compose. Explicit opt-in; syntax and refusal checks only; functional VM testing and idempotence pending. Existing container results do not validate this role.
