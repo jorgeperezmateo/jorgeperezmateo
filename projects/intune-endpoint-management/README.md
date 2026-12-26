@@ -1,5 +1,18 @@
 # JPM IT Lab — Administración de dispositivos en la nube con Microsoft Intune y Entra ID (Hyper-V)
 
+## Ficha técnica para administración de sistemas
+
+**Objetivo.** Validar gestión centralizada de dispositivos en un piloto personal de Microsoft Intune y Entra ID.
+
+**Arquitectura e implementación.** Una VM Windows 11 en Hyper-V, unión cloud-only, inscripción manual MDM, cumplimiento, perfiles de configuración y distribución de aplicaciones a grupos piloto.
+
+**Diagnóstico.** Error `0x80072ee7`: diagnóstico DHCP/DNS comunicado por el operador y comunicación posterior observada en Intune. La causa no se verificó de forma independiente.
+
+**Validación.** Bloqueo configurado a 300 s, PowerToys instalado y sincronización posterior al error; [caso técnico y evidencias](#caso-práctico-error-de-sincronización-0x80072ee7).
+
+**Seguridad, reproducción y límites.** Usar únicamente tenant y dispositivo piloto autorizados, sin asignaciones globales ni publicar identificadores. Inscripción automática, acceso condicional e identidad híbrida pendientes.
+
+
 [English version](README.en.md) · [Laboratorio de identidades relacionado](../identity-access-lab/)
 
 **Fecha de documentación y verificación:** 25/12/2026. **Entorno:** laboratorio personal aislado de producción. **Estado:** piloto funcional, con recuperación de comunicación observada en el portal.

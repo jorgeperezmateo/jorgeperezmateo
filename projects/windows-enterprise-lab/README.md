@@ -1,5 +1,20 @@
 # Laboratorio empresarial Windows: Active Directory, GPO, archivos y recuperación
 
+[English version](README.en.md)
+
+## Ficha técnica para administración de sistemas
+
+**Objetivo.** Practicar administración de un dominio Windows y continuidad de servicios en un entorno integrado y aislado.
+
+**Arquitectura e implementación.** Tres VMs Hyper-V (DC, servidor de archivos y cliente), AD DS/DNS, GPO, ACL SMB/NTFS, identidades ficticias y restauración de archivos.
+
+**Diagnóstico.** El aprovisionamiento detectó que el nombre activo no coincidía con el esperado. El reinicio aplicó el nombre y permitió continuar sin relajar la guardia. Se simuló además una caída de SMB desconectando la NIC del servidor de archivos.
+
+**Validación.** El 23/12/2026 se comprobaron DNS A/SRV, LDAP, GPO de 300 s, acceso efectivo de tres identidades, caída y recuperación de SMB, y dos archivos restaurados con hashes coincidentes. [Evidencias y alcance](validation.md).
+
+**Seguridad, reproducción y límites.** Red virtual privada, cuentas ficticias, guardias de host y procedimientos detallados más abajo. El CI prueba el modelo offline; faltan alta disponibilidad y restauración completa de AD DS/estado del sistema.
+
+
 Proyecto personal de infraestructura IT integrada. **Desplegado y validado funcionalmente en Hyper-V (23/12/2026).** Tres VMs aisladas, DNS A/SRV, LDAP y SMB, GPO de bloqueo de cinco minutos, permisos efectivos para tres identidades, caída y recuperación de SMB y restauración de dos archivos con SHA-256 coincidente. Consultar [evidencias y límites](validation.md). El objetivo es demostrar el flujo completo de un entorno pequeño sin tocar equipos de trabajo, datos personales ni Azure. Reutiliza el laboratorio de identidades y el de recuperación del repositorio.
 
 ## Arquitectura

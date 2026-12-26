@@ -1,5 +1,16 @@
 # JPM IT Lab — Cloud endpoint management with Microsoft Intune and Entra ID (Hyper-V)
 
+## SysAdmin project at a glance
+
+**Objective:** centralized endpoint administration in a dedicated personal pilot.
+
+**Architecture and implementation:** Windows 11 Hyper-V VM, cloud-only Entra join, manual MDM enrollment, scoped compliance/configuration and application deployment.
+
+**Troubleshooting and evidence:** error `0x80072ee7`; DHCP/DNS diagnosis reported by the operator, later portal synchronization observed. See [incident](#incident-mdm-synchronization-error-0x80072ee7).
+
+**Validation:** 300-second lock configuration, PowerToys installation and restored communication. **Limits:** no independent root-cause verification; automatic enrollment, Conditional Access and hybrid identity remain pending. Only authorized lab accounts and pilot scopes should be used.
+
+
 [Versión en español](README.md) · [Related identity lab](../identity-access-lab/)
 
 **Documentation and verification date:** 25 December 2026. **Scope:** personal non-production lab. **Status:** functional pilot; restored communication observed in the administration portal.

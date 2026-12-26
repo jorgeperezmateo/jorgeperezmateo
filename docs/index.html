@@ -18,71 +18,7 @@
         <h2>Proyectos técnicos</h2>
         <p>Once proyectos públicos con documentación, código o procedimientos y resultados de pruebas. Los laboratorios son personales y aislados; no representan una infraestructura de producción ni contienen datos de clientes.</p>
       </div>
-      <div class="cards">
-          <article class="project" data-project="monitoring-lab">
-            <span class="project-icon" aria-hidden="true">◉</span>
-            <span class="status">Validación local y CI · 21/12/2026</span>
-            <h3>Observabilidad HTTP y Windows</h3>
-            <p>Prometheus, Grafana y Blackbox Exporter: simulación de caída HTTP y recuperación. Windows Exporter: alerta real de almacenamiento, diagnóstico e intervención manual.</p>
-            <div class="project-proof">94,18 % → 77,42 % de ocupación · 155,17 GiB recuperados</div>
-            <div class="chips"><span>Prometheus</span><span>Grafana</span><span>Docker</span></div>
-            <div class="project-links"><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/tree/main/projects/monitoring-lab" target="_blank" rel="noopener noreferrer">Código y documentación ↗</a><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/blob/main/projects/monitoring-lab/evidence/README.md" target="_blank" rel="noopener noreferrer">Evidencias HTTP ↗</a><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/blob/main/projects/monitoring-lab/WINDOWS.md" target="_blank" rel="noopener noreferrer">Caso de disco Windows ↗</a></div>
-          </article>
-          <article class="project" data-project="ansible-lab">
-            <span class="project-icon" aria-hidden="true">⌘</span>
-            <span class="status">Validación local y CI · 21/12/2026</span>
-            <h3>Gestión de configuración Linux</h3>
-            <p>Despliegue por SSH y plantillas Jinja2 en dos nodos Linux aislados. Detección sin escritura en modo check y corrección de desviaciones bajo demanda.</p>
-            <div class="project-proof">2 nodos · HTTP 200 · segunda ejecución changed=0</div>
-            <div class="chips"><span>Ansible</span><span>Linux</span><span>SSH</span></div>
-            <div class="project-links"><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/tree/main/projects/ansible-lab" target="_blank" rel="noopener noreferrer">Código y documentación ↗</a><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/actions/workflows/ansible-lab.yml" target="_blank" rel="noopener noreferrer">Pruebas de integración ↗</a></div>
-          </article>
-          <article class="project" data-project="terraform-lab">
-            <span class="project-icon" aria-hidden="true">◇</span>
-            <span class="status">Validación local y CI · 21/12/2026</span>
-            <h3>Infraestructura como código local</h3>
-            <p>Terraform con proveedor local genera el manifiesto y contenido; Docker Compose administra los contenedores. Plan, reparación de deriva, escalado y destrucción.</p>
-            <div class="project-proof">2 → 3 nodos · plan final sin cambios</div>
-            <div class="chips"><span>Terraform</span><span>Docker Compose</span><span>NGINX</span></div>
-            <div class="project-links"><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/tree/main/projects/terraform-lab" target="_blank" rel="noopener noreferrer">Código y documentación ↗</a><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/actions/workflows/terraform-lab.yml" target="_blank" rel="noopener noreferrer">Pruebas de integración ↗</a></div>
-          </article>
-          <article class="project" data-project="windows-it-automation">
-            <span class="project-icon" aria-hidden="true">▣</span>
-            <span class="status">Ejecución inicial local · pruebas estáticas CI</span>
-            <h3>Windows IT Automation Toolkit</h3>
-            <p>Diagnóstico de solo lectura de sistema, almacenamiento, Defender y eventos. Informe local opcional; su exportación y protección de sobrescritura aún requieren pruebas funcionales.</p>
-            <div class="project-proof">4 secciones observadas en Windows 11 Pro</div>
-            <div class="chips"><span>PowerShell</span><span>Windows</span><span>Pester</span></div>
-            <div class="project-links"><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/tree/main/projects/windows-it-automation" target="_blank" rel="noopener noreferrer">Código y documentación ↗</a><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/blob/main/projects/windows-it-automation/docs/validation.md" target="_blank" rel="noopener noreferrer">Validación y límites ↗</a></div>
-          </article>
-          <article class="project" data-project="it-systems-lab">
-            <span class="project-icon" aria-hidden="true">⌁</span>
-            <span class="status">Validación inicial local · pruebas estáticas CI</span>
-            <h3>Sistemas y diagnóstico de redes</h3>
-            <p>Cuatro escenarios simulados y script no destructivo para adaptadores, IP, DNS, ICMP y TCP; corrección de legibilidad comprobada visualmente en Windows.</p>
-            <div class="project-proof">DNS, ICMP y TCP verificados en equipo propio</div>
-            <div class="chips"><span>TCP/IP</span><span>Linux</span><span>PowerShell</span></div>
-            <div class="project-links"><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/tree/main/projects/it-systems-lab" target="_blank" rel="noopener noreferrer">Código y documentación ↗</a><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/blob/main/projects/it-systems-lab/docs/validation.md" target="_blank" rel="noopener noreferrer">Validación y ejemplos ↗</a></div>
-          </article>
-
-          <article class="project" data-project="intune-endpoint-management">
-            <span class="project-icon" aria-hidden="true">◎</span>
-            <span class="status">Validación funcional · 25/12/2026</span>
-            <h3>JPM IT Lab: administración cloud con Intune y Entra ID</h3>
-            <p>Windows 11 en Hyper-V, unión cloud-only, inscripción manual MDM, cumplimiento, directivas y distribución de aplicaciones. Diagnóstico de una incidencia de sincronización.</p>
-            <div class="project-proof">Bloqueo de 300 s · PowerToys instalado · comunicación recuperada</div>
-            <div class="chips"><span>Intune</span><span>Entra ID</span><span>Hyper-V</span><span>DHCP/DNS</span></div>
-            <div class="project-links"><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/tree/main/projects/intune-endpoint-management" target="_blank" rel="noopener noreferrer">Documentación ↗</a><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/blob/main/projects/intune-endpoint-management/README.en.md" target="_blank" rel="noopener noreferrer">English ↗</a></div>
-          </article>
-          <article class="project" data-project="identity-access-lab">
-            <span class="project-icon" aria-hidden="true">◎</span>
-            <span class="status">AD DS validado en Hyper-V · Azure pendiente</span>
-            <h3>Identidades: Active Directory y Azure RBAC</h3>
-            <p>OUs, grupos y usuarios ficticios probados en el laboratorio Windows integrado; modelo Reader y plantilla Bicep de Azure sin despliegue.</p>
-            <div class="project-proof">3 OUs hijas · 2 grupos · AD DS real</div>
-            <div class="chips"><span>Active Directory</span><span>Azure RBAC</span><span>PowerShell</span><span>Bicep</span></div>
-            <div class="project-links"><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/tree/main/projects/identity-access-lab" target="_blank" rel="noopener noreferrer">Código y documentación ↗</a><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/blob/main/projects/identity-access-lab/validation.md" target="_blank" rel="noopener noreferrer">Validación y límites ↗</a></div>
-          </article>
+      <h3 class="project-group-title">Cuatro proyectos destacados</h3><div class="cards featured-cards">
           <article class="project" data-project="windows-enterprise-lab">
             <span class="project-icon" aria-hidden="true">◎</span>
             <span class="status">Validación funcional en Hyper-V · 23/12/2026</span>
@@ -92,21 +28,86 @@
             <div class="chips"><span>Windows Server</span><span>Active Directory</span><span>GPO</span><span>SMB</span><span>PowerShell</span></div>
             <div class="project-links"><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/tree/main/projects/windows-enterprise-lab" target="_blank" rel="noopener noreferrer">Código y documentación ↗</a><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/blob/main/projects/windows-enterprise-lab/validation.md" target="_blank" rel="noopener noreferrer">Validación y límites ↗</a></div>
           </article>
-          <article class="project" data-project="kubernetes-lab">
+<article class="project" data-project="intune-endpoint-management">
+            <span class="project-icon" aria-hidden="true">◎</span>
+            <span class="status">Validación funcional · 25/12/2026</span>
+            <h3>JPM IT Lab: administración cloud con Intune y Entra ID</h3>
+            <p>Windows 11 en Hyper-V, unión cloud-only, inscripción manual MDM, cumplimiento, directivas y distribución de aplicaciones. Diagnóstico de una incidencia de sincronización.</p>
+            <div class="project-proof">Bloqueo de 300 s · PowerToys instalado · comunicación recuperada</div>
+            <div class="chips"><span>Intune</span><span>Entra ID</span><span>Hyper-V</span><span>DHCP/DNS</span></div>
+            <div class="project-links"><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/tree/main/projects/intune-endpoint-management" target="_blank" rel="noopener noreferrer">Documentación ↗</a><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/blob/main/projects/intune-endpoint-management/README.en.md" target="_blank" rel="noopener noreferrer">English ↗</a></div>
+          </article>
+<article class="project" data-project="ansible-lab">
+            <span class="project-icon" aria-hidden="true">⌘</span>
+            <span class="status">Validación local y CI · 21/12/2026</span>
+            <h3>Gestión de configuración Linux</h3>
+            <p>Despliegue por SSH y plantillas Jinja2 en dos nodos Linux aislados. Detección sin escritura en modo check y corrección de desviaciones bajo demanda.</p>
+            <div class="project-proof">2 nodos · HTTP 200 · segunda ejecución changed=0</div>
+            <div class="chips"><span>Ansible</span><span>Linux</span><span>SSH</span></div>
+            <div class="project-links"><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/tree/main/projects/ansible-lab" target="_blank" rel="noopener noreferrer">Código y documentación ↗</a><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/actions/workflows/ansible-lab.yml" target="_blank" rel="noopener noreferrer">Pruebas de integración ↗</a></div>
+          </article>
+<article class="project" data-project="monitoring-lab">
+            <span class="project-icon" aria-hidden="true">◉</span>
+            <span class="status">Validación local y CI · 21/12/2026</span>
+            <h3>Observabilidad HTTP y Windows</h3>
+            <p>Prometheus, Grafana y Blackbox Exporter: simulación de caída HTTP y recuperación. Windows Exporter: alerta real de almacenamiento, diagnóstico e intervención manual.</p>
+            <div class="project-proof">94,18 % → 77,42 % de ocupación · 155,17 GiB recuperados</div>
+            <div class="chips"><span>Prometheus</span><span>Grafana</span><span>Docker</span></div>
+            <div class="project-links"><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/tree/main/projects/monitoring-lab" target="_blank" rel="noopener noreferrer">Código y documentación ↗</a><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/blob/main/projects/monitoring-lab/evidence/README.md" target="_blank" rel="noopener noreferrer">Evidencias HTTP ↗</a><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/blob/main/projects/monitoring-lab/WINDOWS.md" target="_blank" rel="noopener noreferrer">Caso de disco Windows ↗</a></div>
+          </article>
+</div>
+<h3 class="project-group-title">Otros siete proyectos técnicos</h3>
+<div class="cards"><article class="project" data-project="terraform-lab">
+            <span class="project-icon" aria-hidden="true">◇</span>
+            <span class="status">Validación local y CI · 21/12/2026</span>
+            <h3>Infraestructura como código local</h3>
+            <p>Terraform con proveedor local genera el manifiesto y contenido; Docker Compose administra los contenedores. Plan, reparación de deriva, escalado y destrucción.</p>
+            <div class="project-proof">2 → 3 nodos · plan final sin cambios</div>
+            <div class="chips"><span>Terraform</span><span>Docker Compose</span><span>NGINX</span></div>
+            <div class="project-links"><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/tree/main/projects/terraform-lab" target="_blank" rel="noopener noreferrer">Código y documentación ↗</a><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/actions/workflows/terraform-lab.yml" target="_blank" rel="noopener noreferrer">Pruebas de integración ↗</a></div>
+          </article>
+<article class="project" data-project="windows-it-automation">
+            <span class="project-icon" aria-hidden="true">▣</span>
+            <span class="status">Ejecución inicial local · pruebas estáticas CI</span>
+            <h3>Windows IT Automation Toolkit</h3>
+            <p>Diagnóstico de solo lectura de sistema, almacenamiento, Defender y eventos. Informe local opcional; su exportación y protección de sobrescritura aún requieren pruebas funcionales.</p>
+            <div class="project-proof">4 secciones observadas en Windows 11 Pro</div>
+            <div class="chips"><span>PowerShell</span><span>Windows</span><span>Pester</span></div>
+            <div class="project-links"><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/tree/main/projects/windows-it-automation" target="_blank" rel="noopener noreferrer">Código y documentación ↗</a><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/blob/main/projects/windows-it-automation/docs/validation.md" target="_blank" rel="noopener noreferrer">Validación y límites ↗</a></div>
+          </article>
+<article class="project" data-project="it-systems-lab">
+            <span class="project-icon" aria-hidden="true">⌁</span>
+            <span class="status">Validación inicial local · pruebas estáticas CI</span>
+            <h3>Sistemas y diagnóstico de redes</h3>
+            <p>Cuatro escenarios simulados y script no destructivo para adaptadores, IP, DNS, ICMP y TCP; corrección de legibilidad comprobada visualmente en Windows.</p>
+            <div class="project-proof">DNS, ICMP y TCP verificados en equipo propio</div>
+            <div class="chips"><span>TCP/IP</span><span>Linux</span><span>PowerShell</span></div>
+            <div class="project-links"><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/tree/main/projects/it-systems-lab" target="_blank" rel="noopener noreferrer">Código y documentación ↗</a><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/blob/main/projects/it-systems-lab/docs/validation.md" target="_blank" rel="noopener noreferrer">Validación y ejemplos ↗</a></div>
+          </article>
+<article class="project" data-project="identity-access-lab">
+            <span class="project-icon" aria-hidden="true">◎</span>
+            <span class="status">AD DS validado en Hyper-V · Azure pendiente</span>
+            <h3>Identidades: Active Directory y Azure RBAC</h3>
+            <p>OUs, grupos y usuarios ficticios probados en el laboratorio Windows integrado; modelo Reader y plantilla Bicep de Azure sin despliegue.</p>
+            <div class="project-proof">3 OUs hijas · 2 grupos · AD DS real</div>
+            <div class="chips"><span>Active Directory</span><span>Azure RBAC</span><span>PowerShell</span><span>Bicep</span></div>
+            <div class="project-links"><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/tree/main/projects/identity-access-lab" target="_blank" rel="noopener noreferrer">Código y documentación ↗</a><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/blob/main/projects/identity-access-lab/validation.md" target="_blank" rel="noopener noreferrer">Validación y límites ↗</a></div>
+          </article>
+<article class="project" data-project="kubernetes-lab">
             <span class="project-icon" aria-hidden="true">◇</span>
             <span class="status">Validación local y CI · 22/12/2026</span><h3>Kubernetes: despliegue y recuperación</h3>
             <p>Manifiestos restringidos, escalado y recuperación en kind.</p><div class="project-proof">Escalado 2 → 3 · reposición · rollback · 3/3 disponibles</div>
             <div class="chips"><span>Kubernetes</span><span>kind</span><span>Containers</span></div>
             <div class="project-links"><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/tree/main/projects/kubernetes-lab" target="_blank" rel="noopener noreferrer">Código y documentación ↗</a><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/actions/workflows/web-quality.yml" target="_blank" rel="noopener noreferrer">Comprobaciones CI ↗</a></div>
           </article>
-          <article class="project" data-project="linux-security-lab">
+<article class="project" data-project="linux-security-lab">
             <span class="project-icon" aria-hidden="true">◇</span>
             <span class="status">Pruebas con fixtures sintéticos</span><h3>Auditoría de seguridad Linux</h3>
             <p>Auditoría de solo lectura de permisos y configuración SSH; informa límites y ambigüedades.</p><div class="project-proof">Sin cambios en sistemas reales</div>
             <div class="chips"><span>Linux</span><span>Python</span><span>SSH</span></div>
             <div class="project-links"><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/tree/main/projects/linux-security-lab" target="_blank" rel="noopener noreferrer">Código y documentación ↗</a><a class="text-link" href="https://github.com/jorgeperezmateo/jorgeperezmateo/actions/workflows/web-quality.yml" target="_blank" rel="noopener noreferrer">Comprobaciones CI ↗</a></div>
           </article>
-          <article class="project" data-project="backup-recovery-lab">
+<article class="project" data-project="backup-recovery-lab">
             <span class="project-icon" aria-hidden="true">◇</span>
             <span class="status">Validación local y CI · datos ficticios · 22/12/2026</span><h3>Copias y recuperación verificada</h3>
             <p>Backup local con manifiesto SHA-256, verificación y restauración en destino nuevo.</p><div class="project-proof">2/2 hashes idénticos · corrupción detectada</div>

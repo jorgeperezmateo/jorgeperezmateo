@@ -1,5 +1,20 @@
 # Laboratorio de monitorización HTTP con Docker Compose
 
+[English version](README.en.md)
+
+## Ficha técnica para administración de sistemas
+
+**Objetivo.** Detectar interrupciones de un servicio HTTP y diagnosticar presión de almacenamiento en un equipo personal.
+
+**Arquitectura e implementación.** Docker Compose, NGINX de prueba, Blackbox Exporter, Prometheus y Grafana; Windows Exporter opcional para métricas del host.
+
+**Diagnóstico.** Caída HTTP simulada con recuperación comprobada. En Windows, una alerta de ocupación superior al 90 % permitió investigar el disco y recuperar manualmente 155,17 GiB.
+
+**Validación.** Diez comprobaciones en CI, estado PENDING y recuperación local; FIRING observado en CI. Ocupación del disco de 94,18 % a 77,42 %. [Evidencia HTTP](evidence/README.md) · [Caso Windows](WINDOWS.md).
+
+**Seguridad, reproducción y límites.** Puertos locales ligados a loopback, red interna y métricas Windows optativas. Se incluye procedimiento Compose; no se midió tiempo exacto de recuperación ni se acredita producción.
+
+
 **Objetivo:** desplegar observabilidad de un servicio web, detectar una caída de forma automática y verificar su recuperación. Proyecto reproducible de sistemas/DevOps; no requiere servicios cloud de pago.
 
 **Validación:** prueba de integración en GitHub Actions superada (10 comprobaciones registradas) y despliegue local en Windows 11 con Docker Desktop/WSL2 el 21 de diciembre de 2026. Consultar [evidencias de ejecución e incidente](evidence/README.md) y el [workflow Monitoring lab integration](https://github.com/jorgeperezmateo/jorgeperezmateo/actions/workflows/monitoring-lab.yml).
