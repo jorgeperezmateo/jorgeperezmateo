@@ -41,7 +41,7 @@ assert.equal((html.match(/class="panel case"/g) || []).length, 4, 'Expected exac
 assert.match(html, /155,17 GiB/, 'Missing verified incident metric');
 assert.match(html, /actions\/runs\/50999876867/, 'Missing historical Kubernetes integration run');
 assert.match(html, /Estado final 3\/3 réplicas disponibles/, 'Missing Kubernetes validation scope');
-const slugs = ['monitoring-lab', 'ansible-lab', 'terraform-lab', 'windows-it-automation', 'it-systems-lab', 'identity-access-lab', 'windows-enterprise-lab', 'kubernetes-lab', 'linux-security-lab', 'backup-recovery-lab', 'intune-endpoint-management'];
+const slugs = ['monitoring-lab', 'ansible-lab', 'terraform-lab', 'windows-it-automation', 'it-systems-lab', 'identity-access-lab', 'windows-enterprise-lab', 'kubernetes-lab', 'linux-security-lab', 'backup-recovery-lab', 'intune-endpoint-management', 'azure-sysadmin-lab'];
 const displayed = [...html.matchAll(/data-project="([^"]+)"/g)].map(match => match[1]);
 assert.deepEqual([...displayed].sort(), [...slugs].sort(), 'Each published project must appear exactly once');
 const repoRoot = path.resolve(root, '..');
@@ -102,9 +102,9 @@ for (const cmd of ['unknown', 'constructor', '__proto__', '<img src=x onerror=al
 assert.equal(output.scrollTop, output.scrollHeight);
 assert.deepEqual(submit('clear'), []);
 assert.deepEqual(submit('   '), []);
-console.log('Portfolio checks passed: structure, anchors, assets, eleven project links, workflow links, safe terminal behavior and unknown commands.');
+console.log('Portfolio checks passed: structure, anchors, assets, twelve project links, workflow links, safe terminal behavior and unknown commands.');
 
-// English entry point: language switch, eleven projects, links and scope.
+// English entry point: language switch, twelve projects, links and scope.
 const english = fs.readFileSync(path.join(root, 'en.html'), 'utf8');
 assert.match(english, /<html[^>]+lang="en"/);
 assert.match(html, /href="en.html" lang="en" hreflang="en"/);
@@ -131,8 +131,8 @@ console.log('English portfolio checks passed.');
 // Intune case study: real portal evidence, no claims of independent root-cause verification.
 assert.match(html, /0x80072ee7/);
 assert.match(english, /0x80072ee7/);
-assert.match(html, /11 laboratorios y proyectos públicos/);
-assert.match(english, /11 public projects and labs/);
+assert.match(html, /12 laboratorios y proyectos públicos/);
+assert.match(english, /12 public projects and labs/);
 assert.ok(fs.existsSync(path.join(repoRoot, 'projects', 'intune-endpoint-management', 'README.en.md')));
 assert.match(english, /README\.en\.md/);
 
@@ -142,3 +142,9 @@ for (const page of [html, english]) {
   assert.deepEqual([...page.matchAll(/data-project="([^"]+)"/g)].slice(0,4).map(m=>m[1]), featuredProjects);
 }
 for (const slug of featuredProjects) assert.ok(fs.existsSync(path.join(repoRoot, 'projects', slug, 'README.en.md')), 'Missing English case study: ' + slug);
+
+// Azure case is distinct from offline identity and local Terraform labs.
+assert.match(html, /Azure SysAdmin con Terraform/);
+assert.match(english, /Azure SysAdmin with Terraform/);
+assert.ok(results.includes('Azure SysAdmin con Terraform — despliegue comunicado; UFW y reconciliación IaC pendiente'));
+assert.ok(fs.existsSync(path.join(repoRoot, 'projects', 'azure-sysadmin-lab', 'README.en.md')));

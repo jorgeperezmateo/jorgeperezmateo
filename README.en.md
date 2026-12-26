@@ -13,10 +13,11 @@ IT systems technician with professional experience in Windows/Linux support, net
 | Linux and Ansible | Two nodes, drift detection and idempotence (`changed=0`) | [English case](projects/ansible-lab/README.en.md) |
 | Monitoring | HTTP outage/recovery and personal Windows storage alert | [English case](projects/monitoring-lab/README.en.md) |
 
-## Other seven projects
+## Other eight projects
 
 | Project | Scope |
 | --- | --- |
+| [Azure SysAdmin with Terraform](projects/azure-sysadmin-lab/README.en.md) | Operator-reported Azure deployment, Ubuntu, NSG/SSH, UFW and troubleshooting; storage reconciliation pending |
 | [Local Terraform](projects/terraform-lab/) | Local infrastructure as code; Compose manages containers |
 | [Windows IT Automation Toolkit](projects/windows-it-automation/) | Read-only diagnostics; functional export tests pending |
 | [Systems and networks](projects/it-systems-lab/) | Simulated scenarios and personal-machine checks |
@@ -27,4 +28,4 @@ IT systems technician with professional experience in Windows/Linux support, net
 
 ## Quality and evidence
 
-See the [Spanish project index and branch protection policy](README.md) for all eleven project evidence links, validation boundaries and four required GitHub checks. The English case studies summarize documented results; no new functional test is claimed.
+See the [Spanish project index and branch protection policy](README.md) for all twelve project evidence links, validation boundaries and four required GitHub checks. The English case studies summarize documented results; no new functional test is claimed.
